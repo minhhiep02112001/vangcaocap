@@ -1,7 +1,7 @@
 @php
     $category = config('data.config_product.categories.ruou_vang');
     $products = $category['products'] ?? [];
-    $perPage = config('data.config_product.per_page', 15);
+    $perPage = 15;
     $total = count($products);
     $banner = $category['banner'] ?? [];
     $priceFilters = $category['price_filters'] ?? [];
@@ -65,6 +65,10 @@
             text-decoration: underline;
             text-underline-offset: 4px;
         }
+
+        .font-playfair {
+            font-family: Playfair Display, serif;
+        }
     </style>
 </head>
 
@@ -94,7 +98,8 @@
             <div
                 class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4 pb-4 border-b border-gray-200">
                 <p class="text-sm text-gray-600" id="result-summary">
-                    Hiển thị kết quả 1–{{ min($perPage, $total) }} trong số <span id="result-total">{{ $total }}</span>
+                    Hiển thị kết quả 1–{{ min($perPage, $total) }} trong số <span
+                        id="result-total">{{ $total }}</span>
                 </p>
                 <div class="flex items-center gap-2 sm:gap-3">
                     <span class="text-sm text-gray-500 hidden sm:inline">Sắp xếp:</span>
@@ -111,9 +116,7 @@
             <p class="text-sm font-semibold text-brandGreen mb-3">Khoảng giá:</p>
             <div class="flex flex-wrap gap-x-4 gap-y-2 mb-6 sm:mb-8 text-sm text-gray-600" id="price-filters">
                 @foreach ($priceFilters as $filter)
-                    <button type="button"
-                        data-filter-key="{{ $filter['key'] }}"
-                        data-min="{{ $filter['min'] ?? 0 }}"
+                    <button type="button" data-filter-key="{{ $filter['key'] }}" data-min="{{ $filter['min'] ?? 0 }}"
                         data-max="{{ $filter['max'] ?? '' }}"
                         class="price-filter hover:text-primary transition-colors {{ $filter['key'] === 'all' ? 'price-filter-active' : '' }}">
                         {{ $filter['label'] }}
@@ -131,14 +134,12 @@
                         $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
                     @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
-                        data-price="{{ (int) $product['price'] }}"
-                        data-name="{{ $product['name'] }}"
+                        data-price="{{ (int) $product['price'] }}" data-name="{{ $product['name'] }}"
                         data-order="{{ $index }}">
                         <div class="flex flex-row h-full min-h-[168px] sm:min-h-[192px] md:min-h-[210px]">
                             <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
                                 class="relative h-full w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 overflow-hidden bg-white block">
-                                <img src="{{ asset($product['image']) }}"
-                                    alt="{{ $product['name'] }}"
+                                <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}"
                                     class="absolute inset-0 h-full w-full object-contain object-center mix-blend-multiply">
                                 @foreach ($product['badges'] ?? [] as $badge)
                                     <span
@@ -149,7 +150,7 @@
                             </a>
                             <div class="flex-1 p-3 sm:p-4 flex flex-col border-l border-gray-100">
                                 <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
-                                    class="font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
+                                    class="font-playfair font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
                                     {{ $product['name'] }}
                                 </a>
                                 <ul class="space-y-1 text-xs sm:text-[13px] text-gray-600 flex-1">
@@ -158,22 +159,26 @@
                                         <span class="line-clamp-1">{{ $product['grape'] }}</span>
                                     </li>
                                     <li class="flex items-start gap-2">
-                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
                                         <span>{{ $product['type'] }}</span>
                                     </li>
                                     @if (!empty($product['brand']))
                                         <li class="flex items-start gap-2">
-                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
+                                                aria-hidden="true"></i>
                                             <span>{{ $product['brand'] }}</span>
                                         </li>
                                     @endif
                                     <li class="flex items-start gap-2">
-                                        <i class="ri-global-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
                                         <span>{{ $originParts[0] ?? $product['origin'] }}</span>
                                     </li>
                                     @if (!empty($originParts[1]))
                                         <li class="flex items-start gap-2">
-                                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-brandGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-brandGreen" viewBox="0 0 24 24"
+                                                fill="currentColor" aria-hidden="true">
                                                 <circle cx="12" cy="7" r="2.2" />
                                                 <circle cx="8" cy="11" r="2.2" />
                                                 <circle cx="16" cy="11" r="2.2" />
@@ -188,7 +193,8 @@
                                         </li>
                                     @endif
                                     <li class="flex items-start gap-2">
-                                        <i class="ri-percent-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <i class="ri-percent-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
                                         <span>{{ $product['abv'] }}</span>
                                     </li>
                                 </ul>
@@ -196,7 +202,8 @@
                                     <span class="text-[11px] text-gray-400 line-through sm:text-xs">
                                         {{ $formatPrice($originalPrice) }}
                                     </span>
-                                    <span class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
+                                    <span
+                                        class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
                                 </div>
                                 <p class="text-base font-bold text-primary sm:text-lg">
                                     {{ $formatPrice((int) $product['price']) }}
@@ -294,7 +301,8 @@
 
             document.querySelectorAll('.price-filter').forEach(function(btn) {
                 btn.addEventListener('click', function() {
-                    document.querySelectorAll('.price-filter').forEach((b) => b.classList.remove('price-filter-active'));
+                    document.querySelectorAll('.price-filter').forEach((b) => b.classList.remove(
+                        'price-filter-active'));
                     btn.classList.add('price-filter-active');
                     activeFilter = btn;
                     applyFiltersAndSort();
