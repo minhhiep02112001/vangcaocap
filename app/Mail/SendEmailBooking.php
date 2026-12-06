@@ -30,6 +30,20 @@ class SendEmailBooking extends Mailable
      */
     protected function formTypeLabel(): string
     {
+        $formType = (string) ($this->booking->form_type ?? '');
+        if ($formType === 'product_cart') {
+            return 'Giỏ hàng sản phẩm';
+        }
+        if (str_starts_with($formType, 'product_')) {
+            $slug = substr($formType, 8);
+            $products = config('data.config_product.categories.ruou_vang.products', []);
+            foreach ($products as $product) {
+                if (($product['slug'] ?? '') === $slug) {
+                    return 'Sản phẩm: ' . ($product['name'] ?? $slug);
+                }
+            }
+        }
+
         return match ($this->booking->form_type) {
             'combo_1' => 'Combo 1',
             'combo_2' => 'Combo 2',
@@ -108,6 +122,8 @@ class SendEmailBooking extends Mailable
     public function content()
     {
         $created_at = Carbon::parse($this->booking->created_at ?? now())->format('Y-m-d H:i'); 
+        $isProductOrder = str_starts_with((string) $this->booking->form_type, 'product_')
+            || $this->booking->form_type === 'product_cart';
         $data = [
             'customerName' => $this->booking->name ?? '',
             'form_type' => $this->formTypeLabel(),
@@ -120,8 +136,8 @@ class SendEmailBooking extends Mailable
             'count_combo' => $this->booking->count_combo ?? 1,
         ]; 
         return new Content(
-            view: 'emails.booking',
-            text: 'emails.booking-text',
+            view: $isProductOrder ? 'emails.product-booking' : 'emails.booking',
+            text: $isProductOrder ? 'emails.product-booking-text' : 'emails.booking-text',
             with: $data
         );
     }

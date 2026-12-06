@@ -21,7 +21,9 @@ Route::group([
     // 'middleware' => ['redirect_301']
 ], function () {
     Route::get('/',  [App\Http\Controllers\HomeController::class, 'dashboard'])->name('home')->middleware('cacheResponse:300');
-    Route::get('/gio-hang', [App\Http\Controllers\HomeController::class, 'gioHang'])->name('gio-hang')->middleware('cacheResponse:300');
+    Route::get('/gio-hang', [App\Http\Controllers\HomeController::class, 'gioHang'])->name('gio-hang');
+    Route::get('/gio-hang/them-san-pham/{slug}', [App\Http\Controllers\HomeController::class, 'addProductToCart'])->name('product.cart.add');
+    Route::post('/gio-hang/cap-nhat-san-pham', [App\Http\Controllers\HomeController::class, 'updateProductCart'])->name('product.cart.update');
     Route::get('/ruou-vang', [App\Http\Controllers\HomeController::class, 'ruouVang'])->name('ruou-vang')->middleware('cacheResponse:300');
     Route::get('/ruou-vang/{slug}', [App\Http\Controllers\HomeController::class, 'product'])->name('product.show');
     Route::post('/booking',  [App\Http\Controllers\HomeController::class, 'booking'])->name('booking');

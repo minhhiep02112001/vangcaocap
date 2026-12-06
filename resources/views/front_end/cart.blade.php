@@ -1,7 +1,9 @@
 @php
     $allCombos = config('data.combo');
     $comboCode = request()->query('combo_code');
+    $productSlug = request()->query('product_slug');
     $cartCombos = $allCombos;
+    $isProductCart = false;
 
     if ($comboCode) {
         $filtered = collect($allCombos)->filter(fn($combo) => ($combo['code'] ?? '') === $comboCode);
@@ -19,6 +21,52 @@
         ]);
     }
 
+    if ($productSlug) {
+        $product = collect(config('data.config_product.categories.ruou_vang.products', []))
+            ->firstWhere('slug', $productSlug);
+        if (is_array($product)) {
+            $productCode = 'product_' . $product['slug'];
+            $cartCombos = [
+                $productCode => [
+                    'code' => $productCode,
+                    'name' => $product['name'],
+                    'description' => $product['details'] ?? '',
+                    'price' => (int) $product['price'],
+                    'image' => $product['image'],
+                ],
+            ];
+            $isProductCart = true;
+        }
+    }
+
+    $productCart = session('product_cart', []);
+    if (is_array($productCart) && count($productCart) > 0) {
+        $productItems = [];
+        foreach ($productCart as $slug => $quantity) {
+            $product = collect(config('data.config_product.categories.ruou_vang.products', []))
+                ->firstWhere('slug', $slug);
+            if (!is_array($product)) {
+                continue;
+            }
+            $productCode = 'product_' . $product['slug'];
+            $productItems[$productCode] = [
+                'code' => $productCode,
+                'name' => $product['name'],
+                'description' => $product['details'] ?? '',
+                'price' => (int) $product['price'],
+                'image' => $product['image'],
+                'quantity' => min(99, max(1, (int) $quantity)),
+            ];
+        }
+        if (count($productItems) > 0) {
+            $cartCombos = $productItems;
+            $comboPicker = [];
+            $crossSellKey = null;
+            $crossSell = null;
+            $isProductCart = true;
+        }
+    }
+
     $formatPrice = function (int $amount): string {
         return number_format($amount, 0, ',', '.') . ' ' . config('data.currency', 'VNĐ');
     };
@@ -30,7 +78,7 @@
         $defaultFormType = array_key_first($cartCombos);
     }
     $comboPicker = [];
-    if (empty($comboCode)) {
+    if (empty($comboCode) && ! $isProductCart) {
         $cartCombos = [];
         $comboPicker = $allCombos;
     }
@@ -41,6 +89,10 @@
         $crossSellKey = 'combo_2';
         $crossSell = $allCombos['combo_2'];
     }
+
+    $cartSubtotal = collect($cartCombos)->sum(function ($item) {
+        return (int) ($item['price'] ?? 0) * max(1, (int) ($item['quantity'] ?? 1));
+    });
 @endphp
 <!DOCTYPE html>
 <html lang="vi">
@@ -100,7 +152,10 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-2">Giỏ hàng</h1>
         <p class="text-gray-600 mb-8">
-            @if ($comboCode && count($cartCombos) === 1)
+            @if ($isProductCart)
+                Sản phẩm bạn chọn trong giỏ hàng.
+                <a id="buy-more-products" href="{{ route('ruou-vang') }}" class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
+            @elseif ($comboCode && count($cartCombos) === 1)
                 Combo bạn chọn từ trang chủ.
             @else
                 Chọn số lượng và đặt hàng combo ưu đãi.
@@ -211,7 +266,7 @@
                                                     </button>
                                                     <input type="number"
                                                         class="qty-input w-12 h-10 text-center border-x border-gray-200 text-gray-900 font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                                                        value="1" min="1" max="99"
+                                                        value="{{ max(1, (int) ($combo['quantity'] ?? 1)) }}" min="1" max="99"
                                                         aria-label="Số lượng">
                                                     <button type="button"
                                                         class="qty-plus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100"
@@ -311,13 +366,13 @@
                     </div>
                 </div>
 
-                @if (!empty($comboCode))
+                @if (!empty($comboCode) || $isProductCart)
                     <aside class="lg:col-span-1">
                         <div class="bg-white rounded-2xl shadow-md p-6 sticky top-28">
                             <h2 class="font-playfair text-xl font-bold text-gray-900 mb-4">Tóm tắt đơn hàng</h2>
                             <div class="flex justify-between text-gray-600 mb-2">
                                 <span>Tạm tính</span>
-                                <span id="subtotal">{{ $formatPrice(collect($cartCombos)->sum('price')) }}</span>
+                                <span id="subtotal">{{ $formatPrice($cartSubtotal) }}</span>
                             </div>
                             <div class="flex justify-between text-gray-600 mb-2">
                                 <span>Phí vận chuyển</span>
@@ -327,7 +382,7 @@
                                 class="flex justify-between text-lg font-bold text-gray-900 border-t border-gray-100 pt-4 mt-4">
                                 <span>Tổng cộng</span>
                                 <span class="text-primary"
-                                    id="grand-total">{{ $formatPrice(collect($cartCombos)->sum('price')) }}</span>
+                                    id="grand-total">{{ $formatPrice($cartSubtotal) }}</span>
                             </div>
                             <button type="button" id="btn-open-order" @disabled(count($cartCombos) === 0)
                                 class="mt-6 block w-full text-center bg-[#990e06] hover:bg-[#7a0b05] text-white py-3 rounded-full font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#990e06]">
@@ -507,17 +562,43 @@
                 }
             }
 
+            function persistProductCart() {
+                const productRows = Array.from(document.querySelectorAll('.cart-row'))
+                    .filter((row) => row.dataset.comboKey?.startsWith('product_'));
+                if (productRows.length === 0) {
+                    return Promise.resolve();
+                }
+
+                const items = {};
+                productRows.forEach((row) => {
+                    const slug = row.dataset.comboKey.replace(/^product_/, '');
+                    const quantity = clampQty(row.querySelector('.qty-input')?.value);
+                    items[slug] = quantity;
+                });
+
+                return fetch('{{ route('product.cart.update') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ items })
+                }).catch(() => {});
+            }
+
             function buildOrderNote() {
                 const {
                     lines,
                     subtotal
                 } = getCartState();
                 const parts = lines.map((l) => {
+                    const itemLabel = l.key?.startsWith('product_') ? 'sản phẩm' : 'combo';
                     if (l.listValue) {
                         return l.name + ': ' + l.qty + ' combo (trị giá ' + formatPrice(l.listValue) + ' → ' +
                             formatPrice(0) + ')';
                     }
-                    return l.name + ': ' + l.qty + ' combo (' + formatPrice(l.lineTotal) + ')';
+                    return l.name + ': ' + l.qty + ' ' + itemLabel + ' (' + formatPrice(l.lineTotal) + ')';
                 });
                 if (parts.length > 0) {
                     return parts.join('\n') + '\n\nTổng: ' + formatPrice(subtotal);
@@ -572,6 +653,8 @@
                 const rows = document.querySelectorAll('.cart-row');
                 if (rows.length === 1) {
                     formTypeEl.value = rows[0].dataset.comboKey;
+                } else if (rows.length > 0 && Array.from(rows).every((row) => row.dataset.comboKey?.startsWith('product_'))) {
+                    formTypeEl.value = 'product_cart';
                 } else {
                     formTypeEl.value = 'combo_cart';
                 }
@@ -585,16 +668,31 @@
                 row.querySelector('.qty-minus').addEventListener('click', () => {
                     input.value = clampQty(parseInt(input.value, 10) - 1);
                     syncLineTotals();
+                    persistProductCart();
                 });
                 row.querySelector('.qty-plus').addEventListener('click', () => {
                     input.value = clampQty(parseInt(input.value, 10) + 1);
                     syncLineTotals();
+                    persistProductCart();
                 });
-                input.addEventListener('change', syncLineTotals);
-                input.addEventListener('input', syncLineTotals);
+                input.addEventListener('change', () => {
+                    syncLineTotals();
+                    persistProductCart();
+                });
+                input.addEventListener('input', () => {
+                    syncLineTotals();
+                    persistProductCart();
+                });
             });
 
-            if (document.querySelector('.cart-row[data-primary-combo="combo_2"]')) {
+            document.getElementById('buy-more-products')?.addEventListener('click', async (event) => {
+                event.preventDefault();
+                const destination = event.currentTarget.href;
+                await persistProductCart();
+                window.location.href = destination;
+            });
+
+            if (document.querySelector('.cart-row')) {
                 syncLineTotals();
             }
 

@@ -45,6 +45,38 @@ class HomeController extends Controller
     { 
         return view('front_end.cart');
     }
+
+    public function addProductToCart(string $slug)
+    {
+        $products = config('data.config_product.categories.ruou_vang.products', []);
+        $product = collect($products)->firstWhere('slug', $slug);
+
+        abort_unless(is_array($product), 404);
+
+        $cart = session('product_cart', []);
+        $cart[$slug] = min(99, max(1, (int) ($cart[$slug] ?? 0) + 1));
+        session(['product_cart' => $cart]);
+
+        return redirect()->route('gio-hang', ['product_slug' => $slug]);
+    }
+
+    public function updateProductCart(Request $request)
+    {
+        $products = config('data.config_product.categories.ruou_vang.products', []);
+        $requestedItems = $request->input('items', []);
+        $cart = [];
+
+        foreach ($requestedItems as $slug => $quantity) {
+            $product = collect($products)->firstWhere('slug', $slug);
+            if (is_array($product)) {
+                $cart[$slug] = min(99, max(1, (int) $quantity));
+            }
+        }
+
+        session(['product_cart' => $cart]);
+
+        return response()->json(['success' => true]);
+    }
     public function page(Request $request)
     {
         return view('front_end.page', []);
@@ -122,6 +154,10 @@ class HomeController extends Controller
             }
 
             $this->sendBookingMailSync($booking);
+
+            if (str_starts_with((string) $input['form_type'], 'product_')) {
+                session()->forget('product_cart');
+            }
 
             return response()->json([
                 'status' => 'success',

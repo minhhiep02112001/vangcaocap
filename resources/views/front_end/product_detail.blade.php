@@ -171,7 +171,7 @@
                     </div>
 
                     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-                        <a href="{{ url('/#contact') }}"
+                        <a href="{{ route('product.cart.add', ['slug' => $product['slug']]) }}"
                             class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-semibold text-white transition hover:bg-primary/90">
                             <i class="ri-phone-line"></i> Mua ngay
                         </a>
