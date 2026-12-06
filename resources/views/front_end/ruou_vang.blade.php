@@ -1,7 +1,7 @@
 @php
     $category = config('data.config_product.categories.ruou_vang');
     $products = $category['products'] ?? [];
-    $perPage = config('data.config_product.per_page', 10);
+    $perPage = config('data.config_product.per_page', 15);
     $total = count($products);
     $banner = $category['banner'] ?? [];
     $priceFilters = $category['price_filters'] ?? [];
