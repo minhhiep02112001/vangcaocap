@@ -3,7 +3,7 @@
      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
          <div class="flex flex-col md:flex-row items-start gap-8 mb-16">
              <div class="w-full md:w-1/3">
-                 <img src="/assets/uploads/logo.png" alt="Rượu Nhập Logo" class="h-24 mb-6">
+                 <img src="{{ asset('/assets/uploads/logo.png') }}" alt="Rượu Nhập Logo" class="h-24 mb-6">
                  <div class="space-y-4">
                      <div>
                          <h3 class="text-xl font-bold text-red-900 mb-2">VĂN PHÒNG HÀ NỘI</h3>

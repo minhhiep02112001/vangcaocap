@@ -140,7 +140,7 @@
                         data-name="{{ $product['name'] }}"
                         data-order="{{ $index }}">
                         <div class="flex flex-row h-full min-h-[168px] sm:min-h-[192px] md:min-h-[210px]">
-                            <a href="/gio-hang"
+                            <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
                                 class="relative w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 bg-gray-50 block">
                                 <img src="{{ asset($product['image']) }}"
                                     alt="{{ $product['name'] }}"
@@ -153,7 +153,7 @@
                                 @endforeach
                             </a>
                             <div class="flex-1 p-3 sm:p-4 flex flex-col border-l border-gray-100">
-                                <a href="/gio-hang"
+                                <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
                                     class="font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
                                     {{ $product['name'] }}
                                 </a>

@@ -27,6 +27,19 @@ class HomeController extends Controller
     {
         return view('front_end.ruou_vang');
     }
+
+    public function product(string $slug)
+    {
+        $category = config('data.config_product.categories.ruou_vang');
+        $product = collect($category['products'] ?? [])->firstWhere('slug', $slug);
+
+        abort_unless($product, 404);
+
+        return view('front_end.product_detail', [
+            'category' => $category,
+            'product' => $product,
+        ]);
+    }
     
     public function gioHang(Request $request)
     { 
