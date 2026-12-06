@@ -1,7 +1,7 @@
 @php
-    $combos = config('data.combo');
-    $combo_1 = $combos['combo_1'];
-    $combo_2 = $combos['combo_2'];
+$combos = config('data.combo');
+$combo_1 = $combos['combo_1'];
+$combo_2 = $combos['combo_2'];
 @endphp
 
 <!DOCTYPE html>
@@ -178,7 +178,7 @@
 
         .home-offer-cta-section .home-offer-cta-card {
             margin-bottom: 0;
-            padding: clamp(1rem, 3vw, 2rem);
+            padding: 20px;
         }
 
         .home-combo-zone {
@@ -206,7 +206,7 @@
         /* Nút đăng ký — nền xanh logo, chữ trắng, cao & bo góc */
         .home-btn-register {
             --logo-blue: #1877b6;
-            --logo-blue-dark: #1565a0;
+            --logo-blue-dark: #1877b6;
             display: block;
             margin-inline: auto;
             min-width: 60%;
@@ -227,14 +227,84 @@
         .home-btn-register:hover {
             background-color: var(--logo-blue-dark);
             color: #fff !important;
+            cursor: pointer;
         }
 
-        .home-btn-register--rounded {
-            border-radius: clamp(0.75rem, 2vw, 1.125rem);
+        .home-btn-register.home-btn-register--with-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
         }
 
+        .home-btn-register__icon {
+            flex-shrink: 0;
+            width: 30px;
+            height:  30px;
+            margin: 0;
+            padding: 0;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .home-btn-register__text {
+            line-height: inherit;
+        }
+
+        .home-btn-register--rounded,
+        a.leading-snug,
         .home-btn-register--pill {
             border-radius: 9999px;
+        }
+
+        @media (max-width: 767px) {
+            .home-btn-register {
+                min-width: 0;
+                width: 100%;
+                padding: 0.85rem 0.65rem;
+            }
+
+            .home-btn-register.home-btn-register--with-icon {
+                gap: 0.2rem;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            .home-btn-register__icon {
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+
+            .home-offer-cta-section .home-offer-cta-card {
+                padding: 12px 10px;
+            }
+
+            .home-offer-cta-actions {
+                gap: 0.4rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .home-btn-register.home-btn-register--rounded {
+                width: 100% !important;
+                padding:20px 10px;
+            }
+
+            .home-btn-register--desk-oneline {
+                width: 100%;
+                min-width: 0;
+                max-width: 100%;
+                white-space: nowrap;
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+
+        .home-offer-cta-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
         }
 
         .combo-banners img {
@@ -272,7 +342,7 @@
         @media (max-width: 639px) {
             .home-offer-cta-section .home-offer-cta-card {
                 padding: 10px !important;
-                margin: 0px 27px  !important;
+                margin: 0px 20px !important;
             }
 
             #page-home section h1 {
@@ -312,6 +382,10 @@
             #page-home section .text-center.mb-16 {
                 margin-bottom: 2rem;
             }
+
+            .home-btn-register {
+                padding: 10px;
+            }
         }
     </style>
 </head>
@@ -331,7 +405,7 @@
                         class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Về
                         chúng
                         tôi</a>
-                    <a href="#combo-petit-gautier"
+                    <a href="/ruou-vang"
                         class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Rượu
                         vang</a>
                     <a href="#features"
@@ -354,7 +428,7 @@
                 <a href="Javascript:void(0)" id="scrollBtnMB"
                     class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Về
                     chúng tôi</a>
-                <a href="#combo-petit-gautier"
+                <a href="/ruou-vang"
                     class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Rượu
                     vang</a>
                 <a href="#features"
@@ -629,57 +703,57 @@
                     </div>
                     <div class="mt-1 sm:mt-0">
                         <form action="{{ route('booking') }}" method="post"
-                            data-redirect="{{ url('/uu-dai-dac-biet') }}"
-                            class="bg-gradient-to-b from-red-50 to-red-100 p-4 sm:p-5 md:p-6 rounded-2xl sm:rounded-3xl shadow-lg sm:shadow-xl relative overflow-hidden">
-                            <div class="absolute inset-0 opacity-10"
-                                style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 320\'%3E%3Cpath fill=\'%23800020\' fill-opacity=\'1\' d=\'M0,160L48,138.7C96,117,192,75,288,80C384,85,480,139,576,149.3C672,160,768,128,864,133.3C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z\'%3E%3C/path%3E%3C/svg%3E'); background-size: cover; background-repeat: repeat-y;">
-                            </div>
-                            @csrf
-                            <input type="hidden" name="form_type" value="form_1">
-                            <h4
-                                class="text-lg sm:text-xl md:text-2xl font-bold text-red-900 mb-3 sm:mb-5 md:mb-6 relative z-10 uppercase text-center sm:text-left leading-snug">
-                                Đăng ký nhận ưu
-                                đãi</h4>
-                            <div class="space-y-3 sm:space-y-4 relative z-10">
-                                <div>
-                                    <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Họ
-                                        và tên <span class="text-danger">*</span></label>
-                                    <input type="text" name="name" required
-                                        class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                        placeholder="Nhập họ tên của bạn">
-                                </div>
-                                <div>
-                                    <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số
-                                        điện thoại <span class="text-danger">*</span></label>
-                                    <input type="tel" name="phone" required
-                                        class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                        placeholder="Nhập số điện thoại">
-                                </div>
-                                <div>
-                                    <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Địa
-                                        chỉ nhận
-                                        hàng <span class="text-danger">*</span></label>
-                                    <input type="text" name="address" required
-                                        class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                        placeholder="Nhập địa chỉ nhận hàng">
-                                </div>
-                                <div>
-                                    <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Ghi
-                                        chú</label>
-                                    <textarea name="note"
-                                        class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-2xl border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                        rows="3" placeholder="Nhập ghi chú nếu có"></textarea>
-                                </div>
-                                <button type="submit"
-                                    class="w-full uppercase bg-red-800 text-white px-4 sm:px-6 py-2.5 sm:py-3 md:py-4 rounded-xl sm:rounded-full font-semibold text-sm sm:text-base">
-                                    ĐĂNG KÝ NGAY
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
+    data-redirect="{{ url('/uu-dai-dac-biet') }}"
+    class="bg-gradient-to-b from-red-50 to-red-100 p-4 sm:p-5 md:p-6 rounded-2xl sm:rounded-3xl shadow-lg sm:shadow-xl relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10"
+        style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 320\'%3E%3Cpath fill=\'%23800020\' fill-opacity=\'1\' d=\'M0,160L48,138.7C96,117,192,75,288,80C384,85,480,139,576,149.3C672,160,768,128,864,133.3C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z\'%3E%3C/path%3E%3C/svg%3E'); background-size: cover; background-repeat: repeat-y;">
+    </div>
+    @csrf
+    <input type="hidden" name="form_type" value="form_1">
+    <h4
+        class="text-lg sm:text-xl md:text-2xl font-bold text-red-900 mb-3 sm:mb-5 md:mb-6 relative z-10 uppercase text-center sm:text-left leading-snug">
+        Đăng ký nhận ưu
+        đãi</h4>
+    <div class="space-y-3 sm:space-y-4 relative z-10">
+        <div>
+            <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Họ
+                và tên <span class="text-danger">*</span></label>
+            <input type="text" name="name" required
+                class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                placeholder="Nhập họ tên của bạn">
         </div>
+        <div>
+            <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số
+                điện thoại <span class="text-danger">*</span></label>
+            <input type="tel" name="phone" required
+                class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                placeholder="Nhập số điện thoại">
+        </div>
+        <div>
+            <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Địa
+                chỉ nhận
+                hàng <span class="text-danger">*</span></label>
+            <input type="text" name="address" required
+                class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-full border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                placeholder="Nhập địa chỉ nhận hàng">
+        </div>
+        <div>
+            <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Ghi
+                chú</label>
+            <textarea name="note"
+                class="w-full px-3 py-2 sm:px-4 sm:py-3 text-sm sm:text-base rounded-xl sm:rounded-2xl border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                rows="3" placeholder="Nhập ghi chú nếu có"></textarea>
+        </div>
+        <button type="submit"
+            class="w-full uppercase bg-red-800 text-white px-4 sm:px-6 py-2.5 sm:py-3 md:py-4 rounded-xl sm:rounded-full font-semibold text-sm sm:text-base">
+            ĐĂNG KÝ NGAY
+        </button>
+    </div>
+    </form>
+    </div>
+    </div>
+    </div>
+    </div>
     </section> --}}
 
     {{-- <section class="relative overflow-hidden">
@@ -866,79 +940,80 @@
                 Đặt hàng ngay hôm nay để nhận ưu đãi cho đơn hàng đầu tiên
                 và miễn phí giao hàng toàn quốc
             </p>
-            <div class="home-offer-cta-card bg-white rounded-lg sm:rounded-xl text-center md:max-w-[650px] sm:max-w-[500px] mx-auto">
-                <h4 class="hidden sm:block text-2xl md:text-3xl font-bold text-[#B91C1C] mb-4 md:mb-8">THÔNG TIN ĐẶT
+            <div class="home-offer-cta-card bg-white rounded-lg sm:rounded-xl text-center md:max-w-[670px] sm:max-w-[500px] mx-auto">
+                <h4 class="hidden sm:block text-2xl md:text-3xl font-bold text-[#B91C1C] mb-4">THÔNG TIN ĐẶT
                     HÀNG</h4>
                 {{--
                     <div class="space-y-4 sm:space-y-6 md:space-y-8">
                     <form action="{{ route('booking') }}" method="post"
-                        data-redirect="{{ url('/uu-dai-dac-biet') }}"
-                        class="bg-gradient-to-b from-red-50 to-red-100 p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl mt-0 sm:mt-4 md:mt-8 text-left relative overflow-hidden">
-                        @csrf
-                        <input type="hidden" name="form_type" value="form_2">
-                        <div class="absolute inset-0 opacity-10"
-                            style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 320\'%3E%3Cpath fill=\'%23800020\' fill-opacity=\'1\' d=\'M0,160L48,138.7C96,117,192,75,288,80C384,85,480,139,576,149.3C672,160,768,128,864,133.3C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z\'%3E%3C/path%3E%3C/svg%3E'); background-size: cover; background-repeat: repeat-y;">
-                        </div>
-                        <div class="absolute inset-0 opacity-5"
-                            style="background: radial-gradient(circle at 50% 50%, #D4AF37 0%, transparent 70%), radial-gradient(circle at 80% 20%, #D4AF37 0%, transparent 50%);">
-                        </div>
-                          <h4
-                            class="text-lg sm:text-xl md:text-2xl font-bold text-red-900 mb-3 sm:mb-5 md:mb-6 relative z-10">
-                            THÔNG TIN ĐẶT HÀNG</h4>
-                         <div class="space-y-3 sm:space-y-4 relative z-10">
-                            <div>
-                                <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Họ và
-                                    Tên <span class="text-danger">*</span></label>
-                                <input type="text" name="name" required
-                                    class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                    placeholder="">
-                            </div>
-                            <div>
-                                <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số Điện
-                                    Thoại <span class="text-danger">*</span></label>
-                                <input type="tel" name="phone" required
-                                    class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                    placeholder="">
-                            </div>
-                            <div>
-                                <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Địa Chỉ
-                                    Nhận Hàng <span class="text-danger">*</span></label>
-                                <input type="text" name="address" required
-                                    class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                    placeholder="">
-                            </div>
-                            <div>
-                                <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số
-                                    Lượng combo <span class="text-danger">*</span></label>
-                                <input type="number" name="count_combo" required min="1"
-                                    class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
-                                    placeholder="">
-                            </div>
-                            <div>
-                                <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Ghi
-                                    chú</label>
-                                <textarea name="note"
-                                    class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-green-600 focus:border-transparent bg-white/80"
-                                    rows="3" placeholder=""></textarea>
-                            </div>
-                            <button type="button"
-                                class="w-full bg-[#990e06] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-md font-semibold text-sm sm:text-base">
-                                ĐĂNG KÝ
-                            </button>
-
-                        </div>
-                    </form> --}}
-                <div class=" sm:mt-2   text-center">
-
-                    <a href="./gio-hang?combo_code={{ $combo_1['code'] }}"
-                        class="home-btn-register home-btn-register--rounded text-sm sm:text-xl md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                        <span class="md:block hidden text-center">ĐĂNG KÝ NHẬN ƯU ĐÃI 6 CHAI PETIT GAUTIER</span>
-                        <span class="md:hidden block text-center">ĐĂNG KÝ <br> NHẬN ƯU ĐÃI 6 CHAI PETIT GAUTIER</span>
-                    </a>
+                data-redirect="{{ url('/uu-dai-dac-biet') }}"
+                class="bg-gradient-to-b from-red-50 to-red-100 p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl mt-0 sm:mt-4 md:mt-8 text-left relative overflow-hidden">
+                @csrf
+                <input type="hidden" name="form_type" value="form_2">
+                <div class="absolute inset-0 opacity-10"
+                    style="background-image: url('data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 1440 320\'%3E%3Cpath fill=\'%23800020\' fill-opacity=\'1\' d=\'M0,160L48,138.7C96,117,192,75,288,80C384,85,480,139,576,149.3C672,160,768,128,864,133.3C960,139,1056,181,1152,192C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z\'%3E%3C/path%3E%3C/svg%3E'); background-size: cover; background-repeat: repeat-y;">
                 </div>
-                <div class="mt-2 sm:mt-3 text-center ">
+                <div class="absolute inset-0 opacity-5"
+                    style="background: radial-gradient(circle at 50% 50%, #D4AF37 0%, transparent 70%), radial-gradient(circle at 80% 20%, #D4AF37 0%, transparent 50%);">
+                </div>
+                <h4
+                    class="text-lg sm:text-xl md:text-2xl font-bold text-red-900 mb-3 sm:mb-5 md:mb-6 relative z-10">
+                    THÔNG TIN ĐẶT HÀNG</h4>
+                <div class="space-y-3 sm:space-y-4 relative z-10">
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Họ và
+                            Tên <span class="text-danger">*</span></label>
+                        <input type="text" name="name" required
+                            class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                            placeholder="">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số Điện
+                            Thoại <span class="text-danger">*</span></label>
+                        <input type="tel" name="phone" required
+                            class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                            placeholder="">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Địa Chỉ
+                            Nhận Hàng <span class="text-danger">*</span></label>
+                        <input type="text" name="address" required
+                            class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                            placeholder="">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Số
+                            Lượng combo <span class="text-danger">*</span></label>
+                        <input type="number" name="count_combo" required min="1"
+                            class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-red-600 focus:border-transparent bg-white/80"
+                            placeholder="">
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-sm font-medium text-red-800 mb-0.5 sm:mb-1">Ghi
+                            chú</label>
+                        <textarea name="note"
+                            class="w-full px-3 py-2 sm:px-4 text-sm sm:text-base rounded-md border border-red-200 focus:ring-2 focus:ring-green-600 focus:border-transparent bg-white/80"
+                            rows="3" placeholder=""></textarea>
+                    </div>
+                    <button type="button"
+                        class="w-full bg-[#990e06] text-white px-4 sm:px-6 py-2.5 sm:py-3 rounded-md font-semibold text-sm sm:text-base">
+                        ĐĂNG KÝ
+                    </button>
+
+                </div>
+                </form> --}}
+                <div class="home-offer-cta-actions sm:mt-2">
+                    <a href="./gio-hang?combo_code={{ $combo_1['code'] }}"
+                        class="home-btn-register home-btn-register--rounded home-btn-register--with-icon home-btn-register--desk-oneline text-sm sm:text-xl md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                        <img src="{{ asset('assets/button_point.png') }}" alt=""
+                            class="home-btn-register__icon" width="20" height="20" decoding="async">
+                        <span class="home-btn-register__text">
+                            <span class="hidden md:inline">ĐĂNG KÝ NHẬN ƯU ĐÃI 6 CHAI PETIT GAUTIER</span>
+                            <span class="md:hidden">ĐĂNG KÝ <br> NHẬN ƯU ĐÃI 6 CHAI PETIT GAUTIER</span>
+                        </span>
+                    </a>
                     <a href="#sieu-combo-2026"
-                        class="block bg-[#990e06] text-white px-4 sm:px-8 py-3.5 sm:py-4 rounded-md  font-medium  text-xs sm:text-sm md:text-base uppercase leading-snug">
+                        class="block bg-[#990e06] text-white px-4 sm:px-8 py-3 sm:py-4 rounded-md font-medium text-xs sm:text-sm md:text-base uppercase leading-snug">
                         Nhận Ưu Đãi Khác
                     </a>
                 </div>
@@ -950,7 +1025,7 @@
     <section id="sieu-combo-2026" class="home-combo-zone relative overflow-hidden scroll-mt-24">
         <div class="combo-banners">
             {{-- <img src="{{ asset('assets/images/banner_combo.jpg') }}" width="1280" height="574" loading="lazy"
-                alt="Siêu Combo 2025: 12 chai vang Le Cerrate, hộp túi, tủ rượu, ly pha lê, decanter và mở chai. Tổng giá trị 16.200.000 VNĐ."> --}}
+            alt="Siêu Combo 2025: 12 chai vang Le Cerrate, hộp túi, tủ rượu, ly pha lê, decanter và mở chai. Tổng giá trị 16.200.000 VNĐ."> --}}
             <img src="{{ asset('assets/images/banner_combo_1.jpg') }}" width="1366" height="845" loading="lazy"
                 alt="Siêu Combo 2026: Trả 1 được 8 với rượu vang Elettra. Tổng giá trị 18.000.000 VNĐ.">
         </div>
@@ -998,8 +1073,10 @@
                             </p>
                         </div>
                         <a href="./gio-hang?combo_code={{ $combo_2['code'] }}"
-                            class="home-btn-register home-btn-register--pill mt-4 text-base sm:text-lg md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                            ĐĂNG KÝ Siêu Combo Trả 1 Được 8
+                            class="home-btn-register home-btn-register--pill home-btn-register--with-icon mt-4 text-base sm:text-lg md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                            <img src="{{ asset('assets/button_point.png') }}" alt=""
+                                class="home-btn-register__icon" width="20" height="20" decoding="async">
+                            <span class="home-btn-register__text">ĐĂNG KÝ Siêu Combo Trả 1 Được 8</span>
                         </a>
                     </div>
                 </section>

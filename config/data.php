@@ -2,7 +2,7 @@
 return [
 
 
-    'email_receiver' =>  'chuminhhiep0211@gmail.com',
+    'email_receiver' =>  'thuongdnft@gmail.com',
 
     'limit_paginate_admin' => 10,
     'config_menu' => [
@@ -67,7 +67,7 @@ return [
                 'title' => 'Rượu Vang',
                 'intro' => 'Khám phá bộ sưu tập rượu vang nhập khẩu chính hãng, đa dạng giống nho và vùng miền — phù hợp tiệc tùng và quà tặng.',
                 'banner' => [
-                    'image' => '/assets/images/banner_combo_1.jpg',
+                    'image' => '/assets/uploads/banner-ruou-vang.jpg',
                     'title' => 'AN GIA SUM VẦY',
                     'subtitle' => 'Mỗi chuyến về là sum vầy — mang món quà tinh tế từ thiên nhiên đến bàn tiệc ngày Tết.',
                 ],
@@ -209,14 +209,14 @@ return [
             'code' => 'combo_1',
             'name' => 'Combo 6 CHAI VANG NHẬP KHẨU CHÍNH HÃNG PETIT GAUTIER',
             'price' => 2370000,
-            'description' => '395K/chai — 6 chai nhập khẩu chính hãng', 
+            'description' => '395K/chai — 6 chai nhập khẩu chính hãng',
             'image' => '/assets/uploads/ruou-vang-combo-1.png',
         ],
         'combo_2' => [
             'code' => 'combo_2',
             'name' => 'Siêu combo 2026 trả 1 được 8',
             'price' => 18000000,
-            'description' => 'Trả 1 được 8',  
+            'description' => 'Trả 1 được 8',
             'image' => '/assets/images/banner_combo_1.jpg',
         ]
     ]

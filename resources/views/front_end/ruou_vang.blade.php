@@ -73,15 +73,18 @@
 
     <main class="pt-[80px]">
         {{-- Banner --}}
-        <section class="relative overflow-hidden min-h-[140px] sm:min-h-[200px] md:min-h-[260px]">
-            <img src="{{ asset($banner['image'] ?? '/assets/images/banner_combo_1.jpg') }}" alt=""
-                class="absolute inset-0 w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-[#8B0000]/85 via-[#B91C1C]/70 to-[#8B0000]/50"></div>
-            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
-                <p class="text-amber-200 text-sm sm:text-base font-semibold tracking-widest uppercase mb-2">
+        <section
+            class="relative isolate flex aspect-video items-center overflow-hidden bg-[#f4e8d6]">
+            <img src="{{ asset($banner['image'] ?? '/assets/uploads/banner-ruou-vang.jpg') }}" alt=""
+                class="absolute inset-0 h-full w-full object-contain object-center">
+            <div
+                class="absolute inset-0 bg-gradient-to-t from-[#4f0710]/55 via-transparent to-transparent sm:bg-gradient-to-r sm:from-[#5f0712]/45 sm:via-transparent sm:to-transparent">
+            </div>
+            <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 md:px-8 md:py-14 lg:px-8">
+                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-200 sm:text-sm md:text-base">
                     {{ $banner['title'] ?? 'The Best Wine' }}
                 </p>
-                <p class="text-white/90 text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed">
+                <p class="max-w-xl text-sm leading-relaxed text-white/95 sm:text-base md:max-w-2xl md:text-lg">
                     {{ $banner['subtitle'] ?? '' }}
                 </p>
             </div>
