@@ -1,7 +1,7 @@
 @php
-$combos = config('data.combo');
-$combo_1 = $combos['combo_1'];
-$combo_2 = $combos['combo_2'];
+    $combos = config('data.combo');
+    $combo_1 = $combos['combo_1'];
+    $combo_2 = $combos['combo_2'];
 @endphp
 
 <!DOCTYPE html>
@@ -240,7 +240,7 @@ $combo_2 = $combos['combo_2'];
         .home-btn-register__icon {
             flex-shrink: 0;
             width: 30px;
-            height:  30px;
+            height: 30px;
             margin: 0;
             padding: 0;
             object-fit: contain;
@@ -287,7 +287,7 @@ $combo_2 = $combos['combo_2'];
         @media (min-width: 768px) {
             .home-btn-register.home-btn-register--rounded {
                 width: 100% !important;
-                padding:20px 10px;
+                padding: 20px 10px;
             }
 
             .home-btn-register--desk-oneline {
@@ -817,7 +817,7 @@ $combo_2 = $combos['combo_2'];
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <div class="text-center group hover:transform hover:scale-105 transition-all duration-300">
-                    <img src="./assets/uploads/hop-ruou.jpg" alt="Hộp rượu vang"
+                    <img src="./assets/uploads/hop-ruou_1.jpg" alt="Hộp rượu vang"
                         class="w-full lg:h-[16rem] md:h-auto sm:h-auto object-cover rounded-xl shadow-lg mb-6">
                     <h3 class="font-playfair text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-3 sm:mb-4">Hộp 6
                         Chai Vang</h3>
@@ -940,7 +940,8 @@ $combo_2 = $combos['combo_2'];
                 Đặt hàng ngay hôm nay để nhận ưu đãi cho đơn hàng đầu tiên
                 và miễn phí giao hàng toàn quốc
             </p>
-            <div class="home-offer-cta-card bg-white rounded-lg sm:rounded-xl text-center md:max-w-[670px] sm:max-w-[500px] mx-auto">
+            <div
+                class="home-offer-cta-card bg-white rounded-lg sm:rounded-xl text-center md:max-w-[670px] sm:max-w-[500px] mx-auto">
                 <h4 class="hidden sm:block text-2xl md:text-3xl font-bold text-[#B91C1C] mb-4">THÔNG TIN ĐẶT
                     HÀNG</h4>
                 {{--

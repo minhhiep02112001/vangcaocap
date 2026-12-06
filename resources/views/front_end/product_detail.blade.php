@@ -2,6 +2,7 @@
     $currency = config('data.currency', 'VNĐ');
     $formatPrice = fn (int $amount): string => number_format($amount, 0, ',', '.') . ' ' . $currency;
     $details = preg_split('/\r\n|\r|\n/', (string) ($product['details'] ?? ''));
+    $originalPrice = (int) (round(((int) $product['price'] * 1.25) / 1000) * 1000);
 @endphp
 <!DOCTYPE html>
 <html lang="vi">
@@ -50,10 +51,10 @@
 
         <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
             <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
-                <div class="relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:min-h-[520px] lg:min-h-[600px]">
+                <div class="relative mx-auto flex aspect-[2/3] w-full max-w-[520px] items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-8">
                     <div class="absolute left-5 top-5 h-16 w-16 rounded-full border border-secondary/40"></div>
                     <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}"
-                        class="relative z-10 h-full max-h-[540px] w-full object-contain drop-shadow-[0_24px_18px_rgba(0,0,0,0.16)]">
+                        class="relative z-10 h-full w-full object-cover object-center drop-shadow-[0_24px_18px_rgba(0,0,0,0.16)]">
                     <span class="absolute bottom-5 left-1/2 h-3 w-2/3 -translate-x-1/2 rounded-[50%] bg-black/10 blur-md"></span>
                 </div>
 
@@ -64,12 +65,7 @@
                     </h1>
                     <p class="mt-3 text-sm text-gray-500">Mã sản phẩm: <span class="font-medium text-gray-700">{{ $product['slug'] }}</span></p>
 
-                    <div class="mt-5 border-y border-dashed border-secondary/60 py-5">
-                        <p class="text-sm text-gray-500">Giá bán</p>
-                        <p class="mt-1 text-3xl font-bold text-primary sm:text-4xl">{{ $formatPrice((int) $product['price']) }}</p>
-                    </div>
-
-                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                         <div class="flex gap-3">
                             <i class="ri-plant-line text-xl text-primary"></i>
                             <div><p class="text-xs text-gray-400">Giống nho</p><p class="text-sm font-semibold">{{ $product['grape'] }}</p></div>
@@ -92,6 +88,15 @@
                             <i class="ri-percent-line text-xl text-primary"></i>
                             <div><p class="text-xs text-gray-400">Nồng độ cồn</p><p class="text-sm font-semibold">{{ $product['abv'] }}</p></div>
                         </div>
+                    </div>
+
+                    <div class="mt-6 border-y border-dashed border-secondary/60 py-5">
+                        <p class="text-sm text-gray-500">Giá bán</p>
+                        <div class="mt-1 flex flex-wrap items-center gap-2">
+                            <span class="text-sm text-gray-400 line-through sm:text-base">{{ $formatPrice($originalPrice) }}</span>
+                            <span class="rounded bg-red-100 px-2 py-1 text-xs font-bold text-red-700">-25%</span>
+                        </div>
+                        <p class="text-3xl font-bold text-primary sm:text-4xl">{{ $formatPrice((int) $product['price']) }}</p>
                     </div>
 
                     <div class="mt-7 rounded-xl bg-white p-4 shadow-sm ring-1 ring-gray-100">

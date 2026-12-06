@@ -73,20 +73,11 @@
 
     <main class="pt-[80px]">
         {{-- Banner --}}
-        <section
-            class="relative isolate flex aspect-video items-center overflow-hidden bg-[#f4e8d6]">
-            <img src="{{ asset($banner['image'] ?? '/assets/uploads/banner-ruou-vang.jpg') }}" alt=""
-                class="absolute inset-0 h-full w-full object-contain object-center">
+        <section class="relative isolate overflow-hidden bg-[#f4e8d6]">
+            <img src="{{ asset($banner['image'] ?? '/assets/uploads/banner-ruou-vang.png') }}" alt=""
+                class="relative z-0 block h-auto w-full">
             <div
-                class="absolute inset-0 bg-gradient-to-t from-[#4f0710]/55 via-transparent to-transparent sm:bg-gradient-to-r sm:from-[#5f0712]/45 sm:via-transparent sm:to-transparent">
-            </div>
-            <div class="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 md:px-8 md:py-14 lg:px-8">
-                <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-amber-200 sm:text-sm md:text-base">
-                    {{ $banner['title'] ?? 'The Best Wine' }}
-                </p>
-                <p class="max-w-xl text-sm leading-relaxed text-white/95 sm:text-base md:max-w-2xl md:text-lg">
-                    {{ $banner['subtitle'] ?? '' }}
-                </p>
+                class="absolute inset-0 bg-gradient-to-t from-[#4f0710]/65 via-transparent to-transparent md:bg-gradient-to-r md:from-[#5f0712]/35 md:via-transparent md:to-transparent">
             </div>
         </section>
 
@@ -135,16 +126,20 @@
                     @if ($index >= $perPage)
                         @break
                     @endif
+                    @php
+                        $originalPrice = (int) (round(((int) $product['price'] * 1.25) / 1000) * 1000);
+                        $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
+                    @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
                         data-price="{{ (int) $product['price'] }}"
                         data-name="{{ $product['name'] }}"
                         data-order="{{ $index }}">
                         <div class="flex flex-row h-full min-h-[168px] sm:min-h-[192px] md:min-h-[210px]">
                             <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
-                                class="relative w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 bg-gray-50 block">
+                                class="relative h-full w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 overflow-hidden bg-white block">
                                 <img src="{{ asset($product['image']) }}"
                                     alt="{{ $product['name'] }}"
-                                    class="absolute inset-0 w-full h-full object-contain p-1 sm:p-1.5">
+                                    class="absolute inset-0 h-full w-full object-contain object-center mix-blend-multiply">
                                 @foreach ($product['badges'] ?? [] as $badge)
                                     <span
                                         class="absolute top-1.5 left-1.5 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ strtoupper($badge) === 'HOT' ? 'bg-red-600 text-white' : 'bg-amber-500 text-white' }}">
@@ -166,22 +161,51 @@
                                         <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
                                         <span>{{ $product['type'] }}</span>
                                     </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-award-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
-                                        <span>{{ $product['brand'] }}</span>
-                                    </li>
+                                    @if (!empty($product['brand']))
+                                        <li class="flex items-start gap-2">
+                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                            <span>{{ $product['brand'] }}</span>
+                                        </li>
+                                    @endif
                                     <li class="flex items-start gap-2">
                                         <i class="ri-global-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
-                                        <span>{{ $product['origin'] }}</span>
+                                        <span>{{ $originParts[0] ?? $product['origin'] }}</span>
                                     </li>
+                                    @if (!empty($originParts[1]))
+                                        <li class="flex items-start gap-2">
+                                            <svg class="mt-0.5 h-4 w-4 shrink-0 text-brandGreen" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                <circle cx="12" cy="7" r="2.2" />
+                                                <circle cx="8" cy="11" r="2.2" />
+                                                <circle cx="16" cy="11" r="2.2" />
+                                                <circle cx="6.5" cy="15" r="2.2" />
+                                                <circle cx="12" cy="15" r="2.2" />
+                                                <circle cx="17.5" cy="15" r="2.2" />
+                                                <circle cx="9" cy="19" r="2.2" />
+                                                <circle cx="15" cy="19" r="2.2" />
+                                                <path d="M12 5.2c.6-2.2 2.1-3.5 4.7-3.7-.3 2.3-1.8 3.7-4.7 3.7Z" />
+                                            </svg>
+                                            <span>{{ $originParts[1] }}</span>
+                                        </li>
+                                    @endif
                                     <li class="flex items-start gap-2">
                                         <i class="ri-percent-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
                                         <span>{{ $product['abv'] }}</span>
                                     </li>
                                 </ul>
-                                <p class="mt-2 text-base sm:text-lg font-bold text-primary">
+                                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                                    <span class="text-[11px] text-gray-400 line-through sm:text-xs">
+                                        {{ $formatPrice($originalPrice) }}
+                                    </span>
+                                    <span class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
+                                </div>
+                                <p class="text-base font-bold text-primary sm:text-lg">
                                     {{ $formatPrice((int) $product['price']) }}
                                 </p>
+
+                                <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
+                                    class="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30">
+                                    Liên hệ
+                                </a>
                             </div>
                         </div>
                     </li>
