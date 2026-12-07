@@ -227,7 +227,7 @@
                             </a>
                             <div class="flex-1 p-3 sm:p-4 flex flex-col border-l border-gray-100">
                                 <a href="#"
-                                    class="font-playfair font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
+                                    class="font-playfair  text-primary  font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
                                     {{ $product['name'] }}
                                 </a>
                                 <ul class="space-y-1 text-xs sm:text-[13px] text-gray-600 flex-1">
