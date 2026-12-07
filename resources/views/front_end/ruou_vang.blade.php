@@ -204,10 +204,10 @@
                                     </li>
                                 </ul>
 
-                                <p class="text-base font-bold text-primary sm:text-lg">
+                                <p class="mt-2 text-base font-bold text-primary sm:text-lg">
                                     {{ $formatPrice((int) $product['price']) }}
                                 </p>
-                                <div class="mt-2 flex flex-wrap items-center gap-1.5">
+                                <div class=" flex flex-wrap items-center gap-1.5">
                                     <span class="text-[11px] text-gray-400 line-through sm:text-xs">
                                         {{ $formatPrice($product['original_price']) }}
                                     </span>
@@ -219,23 +219,26 @@
                                     Mua ngay
                                 </a>
                                 <div
-                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 border-t border-dashed border-secondary/60 sm:gap-3 mt-2 ">
-                                    <h4 class="text-[11px] text-primary col-span-4">
+                                    class=" grid grid-cols-3 lg:grid-cols-3 gap-1 border-t border-dashed border-secondary/60 sm:gap-3 mt-2 ">
+                                    <h4 class="col-span-3 text-[11px] text-primary">
                                         Liên hệ nếu mua số lượng lớn
                                     </h4>
 
                                     <a href="tel:092.689.6868" aria-label="Gọi Hotline Hà Nội"
-                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#c8102e] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a90d26] hover:shadow-md lg:px-3 lg:text-sm">
-                                        <i class="ri-phone-line text-lg"></i>
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-0.5 rounded-lg bg-[#c8102e] px-1 py-0.5 text-[10px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a90d26] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-phone-line text-xs"></i>
+                                        <span>HN</span>
                                     </a>
                                     <a href="tel:0988393000" aria-label="Gọi Hotline Sài Gòn"
-                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#08aef0] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#078fca] hover:shadow-md lg:px-3 lg:text-sm">
-                                        <i class="ri-phone-line text-lg"></i>
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-0.5 rounded-lg bg-[#08aef0] px-1 py-0.5 text-[10px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#078fca] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-phone-line text-xs"></i>
+                                        <span>SG</span>
                                     </a>
                                     <a href="https://zalo.me/0904641325" target="_blank" rel="noopener"
                                         aria-label="Liên hệ qua Zalo"
-                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0866ff] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0052d6] hover:shadow-md lg:px-3 lg:text-sm">
-                                        <i class="ri-chat-1-line text-lg"></i>
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-0.5 rounded-lg bg-[#0866ff] px-1 py-0.5 text-[10px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0052d6] hover:shadow-md lg:px-3 lg:text-[11px]">
+                                        <i class="ri-chat-1-line text-xs"></i>
+                                        <span>Zalo</span>
                                     </a>
                                 </div>
                             </div>
