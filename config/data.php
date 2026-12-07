@@ -67,7 +67,7 @@ return [
                 'title' => 'Rượu Vang',
                 'intro' => 'Khám phá bộ sưu tập rượu vang nhập khẩu chính hãng, đa dạng giống nho và vùng miền — phù hợp tiệc tùng và quà tặng.',
                 'banner' => [
-                    'image' => '/assets/uploads/banner-ruou-vang.png',
+                    'image' => '/assets/uploads/banner-ruou-vang-1.jpg',
                     'title' => 'AN GIA SUM VẦY',
                     'subtitle' => 'Mỗi chuyến về là sum vầy — mang món quà tinh tế từ thiên nhiên đến bàn tiệc ngày Tết.',
                 ],
