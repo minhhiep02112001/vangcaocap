@@ -187,7 +187,7 @@
                                     <div class="grid sm:grid-cols-12 gap-4 items-center">
                                         <div class="sm:col-span-6 flex gap-4">
                                             <img src="{{ asset($combo['image']) }}" alt="{{ $combo['name'] }}"
-                                                class="w-24 h-24 object-cover rounded-xl flex-shrink-0">
+                                                class=" {{ $isProduct ? 'w-full h-full max-w-[70px]' : ' max-w-[200px] w-28 h-24' }} object-cover rounded-xl flex-shrink-0">
                                             <div>
                                                 @php
                                                     $comboLabel = 'Combo';
@@ -347,7 +347,7 @@
                                     </h2>
                                     <div class="flex flex-row items-start gap-3 sm:items-center sm:gap-4">
                                         <a href="{{ route('gio-hang', ['combo_code' => $crossSell['code'] ?? $crossSellKey]) }}"
-                                            class="flex-shrink-0 block w-24 h-24 sm:w-36 sm:h-36 rounded-xl overflow-hidden border border-gray-100 bg-white">
+                                            class="flex-shrink-0 block w-full h-full sm:w-36 sm:h-36 rounded-xl overflow-hidden border border-gray-100 bg-white">
                                             <img src="{{ asset($crossSell['image']) }}"
                                                 alt="{{ $crossSell['name'] }}" class="w-full h-full object-cover">
                                         </a>

@@ -215,9 +215,9 @@
                         data-order="{{ $index }}">
                         <div class="flex flex-row h-full min-h-[168px] sm:min-h-[192px] md:min-h-[210px]">
                             <a href="#"
-                                class="relative h-full w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 overflow-hidden bg-white block">
+                                class="relative flex h-full w-[46%] min-w-[120px] flex-shrink-0 items-center justify-center overflow-hidden bg-white p-2 sm:w-[48%] sm:min-w-[140px] sm:p-3 md:w-[50%]">
                                 <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}"
-                                    class="absolute inset-0 h-full w-full object-contain object-center mix-blend-multiply">
+                                    class="product-card-image absolute inset-0 block h-full w-full p-2 object-contain object-center sm:p-3">
                                 @foreach ($product['badges'] ?? [] as $badge)
                                     <span
                                         class="absolute top-1.5 left-1.5 text-[10px] font-bold uppercase px-1.5 py-0.5 rounded {{ strtoupper($badge) === 'HOT' ? 'bg-red-600 text-white' : 'bg-amber-500 text-white' }}">
@@ -295,7 +295,7 @@
                                     {{ $formatPrice((int) $product['price']) }}
                                 </p>
                                 <a href="{{ route('product.cart.add', ['slug' => $product['slug']]) }}"
-                                    class="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30">
+                                    class="mt-1 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-5 py-2 text-xs font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30">
                                     Mua ngay
                                 </a>
                                 <div
