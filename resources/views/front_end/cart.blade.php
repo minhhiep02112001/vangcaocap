@@ -187,7 +187,7 @@
                                     <div class="grid sm:grid-cols-12 gap-4 items-center">
                                         <div class="sm:col-span-6 flex gap-4">
                                             <img src="{{ asset($combo['image']) }}" alt="{{ $combo['name'] }}"
-                                                class=" {{ $isProduct ? 'w-full h-full max-w-[70px]' : ' max-w-[200px] w-28 h-24' }} object-cover rounded-xl flex-shrink-0">
+                                                class=" {{ $isProduct ? 'w-full h-full max-w-[100px]' : ' max-w-[200px] w-28 h-24' }} object-cover rounded-xl flex-shrink-0">
                                             <div>
                                                 @php
                                                     $comboLabel = 'Combo';
