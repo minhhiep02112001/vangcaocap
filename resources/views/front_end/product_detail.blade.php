@@ -2,7 +2,6 @@
     $currency = config('data.currency', 'VNĐ');
     $formatPrice = fn(int $amount): string => number_format($amount, 0, ',', '.') . ' ' . $currency;
     $details = preg_split('/\r\n|\r|\n/', (string) ($product['details'] ?? ''));
-    $product['price'] = (int) round((int) $product['original_price'] * 0.75);
     $originalPrice = (int) $product['original_price'];
     $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
 @endphp
@@ -112,11 +111,11 @@
                         <div class="flex gap-3">
                             <i class="ri-global-line text-xl text-primary"></i>
                             <div>
-                                <p class="text-xs text-gray-400">Vùng</p>
-                                <p class="text-sm font-semibold">{{ $originParts[0] ?? '' }}</p>
+                                <p class="text-xs text-gray-400">Xuất xứ</p>
+                                <p class="text-sm font-semibold">{{ $product['country'] ?? '' }}</p>
                             </div>
                         </div>
-                        @if (!empty($originParts[1]))
+                        @if (!empty($product['origin']))
                             <div class="flex gap-3">
                                 <svg class="mt-0.5 h-4 w-4 shrink-0 text-primary" viewBox="0 0 24 24"
                                     fill="currentColor" aria-hidden="true">
@@ -131,8 +130,8 @@
                                     <path d="M12 5.2c.6-2.2 2.1-3.5 4.7-3.7-.3 2.3-1.8 3.7-4.7 3.7Z" />
                                 </svg>
                                 <div>
-                                    <p class="text-xs text-gray-400">Xuất xứ</p>
-                                    <p class="text-sm font-semibold">{{ $originParts[1] }}</p>
+                                    <p class="text-xs text-gray-400">Vùng trồng nho</p>
+                                    <p class="text-sm font-semibold">{{ $product['origin'] }}</p>
                                 </div>
                             </div>
                         @endif

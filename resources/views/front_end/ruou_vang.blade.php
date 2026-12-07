@@ -130,7 +130,6 @@
                         @break
                     @endif
                     @php
-                        $product['price'] = (int) round($product['original_price'] * 0.75);
                         $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
                     @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
@@ -156,7 +155,7 @@
                                 <ul class="space-y-1 text-xs sm:text-[13px] text-gray-600 flex-1">
 
 
-                                    @if (!empty($originParts[1]))
+                                    @if (!empty($product['origin']))
                                         <li class="flex items-start gap-2">
                                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-brandGreen" viewBox="0 0 24 24"
                                                 fill="currentColor" aria-hidden="true">
@@ -170,7 +169,7 @@
                                                 <circle cx="15" cy="19" r="2.2" />
                                                 <path d="M12 5.2c.6-2.2 2.1-3.5 4.7-3.7-.3 2.3-1.8 3.7-4.7 3.7Z" />
                                             </svg>
-                                            <span>{{ $originParts[1] }}</span>
+                                            <span>{{ $product['origin'] }}</span>
                                         </li>
                                     @endif
                                     @if (!empty($product['brand']))
@@ -180,11 +179,13 @@
                                             <span>{{ $product['brand'] }}</span>
                                         </li>
                                     @endif
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
-                                            aria-hidden="true"></i>
-                                        <span>{{ $originParts[0] ?? $product['origin'] }}</span>
-                                    </li>
+                                    @if (!empty($product['country']))
+                                        <li class="flex items-start gap-2">
+                                            <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
+                                                aria-hidden="true"></i>
+                                            <span>{{ $product['country'] ?? '' }}</span>
+                                        </li>
+                                    @endif
                                     <li class="flex items-start gap-2">
                                         <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>

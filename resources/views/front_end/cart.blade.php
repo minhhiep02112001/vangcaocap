@@ -38,7 +38,7 @@
                 'code' => $productCode,
                 'name' => $product['name'],
                 'description' => $product['details'] ?? '',
-                'price' => (int) round((int) $product['original_price'] * 0.75),
+                'price' => (int) $product['price'],
                 'original_price' => (int) $product['original_price'],
                 'image' => $product['image'],
                 'quantity' => min(99, max(1, (int) $quantity)),
