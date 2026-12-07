@@ -124,7 +124,7 @@
                 @endforeach
             </div>
 
-            <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5" id="product-grid">
+            <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-2" id="product-grid">
                 @foreach ($products as $index => $product)
                     @if ($index >= $perPage)
                         @break
@@ -155,28 +155,7 @@
                                 </a>
                                 <ul class="space-y-1 text-xs sm:text-[13px] text-gray-600 flex-1">
 
-                                    @if (!empty($product['brand']))
-                                        <li class="flex items-start gap-2">
-                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
-                                                aria-hidden="true"></i>
-                                            <span>{{ $product['brand'] }}</span>
-                                        </li>
-                                    @endif
 
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
-                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
-                                            aria-hidden="true"></i>
-                                        <span>{{ $originParts[0] ?? $product['origin'] }}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
-                                            aria-hidden="true"></i>
-                                        <span>{{ $product['type'] }}</span>
-                                    </li>
                                     @if (!empty($originParts[1]))
                                         <li class="flex items-start gap-2">
                                             <svg class="mt-0.5 h-4 w-4 shrink-0 text-brandGreen" viewBox="0 0 24 24"
@@ -194,6 +173,29 @@
                                             <span>{{ $originParts[1] }}</span>
                                         </li>
                                     @endif
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
+                                        <span>{{ $originParts[0] ?? $product['origin'] }}</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
+                                        <span>{{ $product['type'] }}</span>
+                                    </li>
+
+                                    @if (!empty($product['brand']))
+                                        <li class="flex items-start gap-2">
+                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
+                                                aria-hidden="true"></i>
+                                            <span>{{ $product['brand'] }}</span>
+                                        </li>
+                                    @endif
+
                                     <li class="flex items-start gap-2">
                                         <i class="ri-percent-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>
@@ -216,9 +218,8 @@
                                     Mua ngay
                                 </a>
                                 <div
-                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 border-y border-dashed border-secondary/60 sm:gap-3 mt-2 ">
-                                    <h4
-                                        class="text-[11px] md:text-[13px] text-primary col-span-4">
+                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-3 mt-2 ">
+                                    <h4 class="text-[11px] md:text-[13px] text-primary col-span-4">
                                         Liên hệ nếu mua số lượng lớn
                                     </h4>
 
@@ -234,11 +235,6 @@
                                         aria-label="Liên hệ qua Zalo"
                                         class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0866ff] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0052d6] hover:shadow-md lg:px-3 lg:text-sm">
                                         <i class="ri-chat-1-line text-lg"></i>
-                                    </a>
-                                    <a href="https://www.facebook.com/messages/t/100824539542485" target="_blank"
-                                        rel="noopener" aria-label="Liên hệ qua Messenger"
-                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#ffdc00] px-2 py-0.5 text-xs font-bold text-gray-900 transition hover:-translate-y-0.5 hover:bg-[#f2cd00] hover:shadow-md lg:px-3 lg:text-sm">
-                                        <i class="ri-messenger-line text-lg"></i>
                                     </a>
                                 </div>
                             </div>
