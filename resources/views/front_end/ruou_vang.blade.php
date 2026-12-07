@@ -124,7 +124,7 @@
                 @endforeach
             </div>
 
-            <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-2" id="product-grid">
+            <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-1" id="product-grid">
                 @foreach ($products as $index => $product)
                     @if ($index >= $perPage)
                         @break
@@ -173,10 +173,7 @@
                                             <span>{{ $originParts[1] }}</span>
                                         </li>
                                     @endif
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
-                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
-                                    </li>
+
                                     <li class="flex items-start gap-2">
                                         <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>
@@ -195,7 +192,10 @@
                                             <span>{{ $product['brand'] }}</span>
                                         </li>
                                     @endif
-
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
+                                    </li>
                                     <li class="flex items-start gap-2">
                                         <i class="ri-percent-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>
@@ -218,7 +218,7 @@
                                     Mua ngay
                                 </a>
                                 <div
-                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-3 mt-2 ">
+                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 border-t border-dashed border-secondary/60 sm:gap-3 mt-2 ">
                                     <h4 class="text-[11px] text-primary col-span-4">
                                         Liên hệ nếu mua số lượng lớn
                                     </h4>
