@@ -131,6 +131,7 @@
                     @endif
                     @php
                         $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
+                        $tyle = round((($product['original_price'] - $product['price']) / $product['original_price']) * 100);
                     @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
                         data-price="{{ (int) $product['price'] }}" data-name="{{ $product['name'] }}"
@@ -210,7 +211,7 @@
                                         {{ $formatPrice($product['original_price']) }}
                                     </span>
                                     <span
-                                        class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
+                                        class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-{{ $tyle }}%</span>
                                 </div>
                                 <p class="text-base font-bold text-primary sm:text-lg">
                                     {{ $formatPrice((int) $product['price']) }}
