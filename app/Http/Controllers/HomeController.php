@@ -57,7 +57,7 @@ class HomeController extends Controller
         $cart[$slug] = min(99, max(1, (int) ($cart[$slug] ?? 0) + 1));
         session(['product_cart' => $cart]);
 
-        return redirect()->route('gio-hang', ['product_slug' => $slug]);
+        return redirect()->route('gio-hang', ['cart_type' => 'product']);
     }
 
     public function updateProductCart(Request $request)

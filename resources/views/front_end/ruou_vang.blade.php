@@ -137,7 +137,7 @@
                         data-price="{{ (int) $product['price'] }}" data-name="{{ $product['name'] }}"
                         data-order="{{ $index }}">
                         <div class="flex flex-row h-full min-h-[168px] sm:min-h-[192px] md:min-h-[210px]">
-                            <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
+                            <a href="#"
                                 class="relative h-full w-[46%] sm:w-[48%] md:w-[50%] min-w-[120px] sm:min-w-[140px] flex-shrink-0 overflow-hidden bg-white block">
                                 <img src="{{ asset($product['image']) }}" alt="{{ $product['name'] }}"
                                     class="absolute inset-0 h-full w-full object-contain object-center mix-blend-multiply">
@@ -149,7 +149,7 @@
                                 @endforeach
                             </a>
                             <div class="flex-1 p-3 sm:p-4 flex flex-col border-l border-gray-100">
-                                <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
+                                <a href="#"
                                     class="font-playfair font-semibold text-gray-900 text-sm sm:text-base leading-snug line-clamp-2 hover:text-primary mb-2">
                                     {{ $product['name'] }}
                                 </a>
@@ -162,8 +162,6 @@
                                             <span>{{ $product['brand'] }}</span>
                                         </li>
                                     @endif
-
-
 
                                     <li class="flex items-start gap-2">
                                         <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
@@ -202,6 +200,10 @@
                                         <span>{{ $product['abv'] }}</span>
                                     </li>
                                 </ul>
+
+                                <p class="text-base font-bold text-primary sm:text-lg">
+                                    {{ $formatPrice((int) $product['price']) }}
+                                </p>
                                 <div class="mt-2 flex flex-wrap items-center gap-1.5">
                                     <span class="text-[11px] text-gray-400 line-through sm:text-xs">
                                         {{ $formatPrice($originalPrice) }}
@@ -209,14 +211,36 @@
                                     <span
                                         class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
                                 </div>
-                                <p class="text-base font-bold text-primary sm:text-lg">
-                                    {{ $formatPrice((int) $product['price']) }}
-                                </p>
-
-                                <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
+                                <a href="{{ route('product.cart.add', ['slug' => $product['slug']]) }}"
                                     class="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30">
                                     Mua ngay
                                 </a>
+                                <div
+                                    class=" grid grid-cols-4 lg:grid-cols-4 gap-2 border-y border-dashed border-secondary/60 sm:gap-3 mt-2 ">
+                                    <h4
+                                        class="text-[11px] md:text-[13px] text-primary col-span-4">
+                                        Liên hệ nếu mua số lượng lớn
+                                    </h4>
+
+                                    <a href="tel:092.689.6868" aria-label="Gọi Hotline Hà Nội"
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#c8102e] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#a90d26] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-phone-line text-lg"></i>
+                                    </a>
+                                    <a href="tel:0988393000" aria-label="Gọi Hotline Sài Gòn"
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#08aef0] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#078fca] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-phone-line text-lg"></i>
+                                    </a>
+                                    <a href="https://zalo.me/0904641325" target="_blank" rel="noopener"
+                                        aria-label="Liên hệ qua Zalo"
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0866ff] px-2 py-0.5 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#0052d6] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-chat-1-line text-lg"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/messages/t/100824539542485" target="_blank"
+                                        rel="noopener" aria-label="Liên hệ qua Messenger"
+                                        class="inline-flex min-h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[#ffdc00] px-2 py-0.5 text-xs font-bold text-gray-900 transition hover:-translate-y-0.5 hover:bg-[#f2cd00] hover:shadow-md lg:px-3 lg:text-sm">
+                                        <i class="ri-messenger-line text-lg"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </li>

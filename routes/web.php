@@ -25,7 +25,7 @@ Route::group([
     Route::get('/gio-hang/them-san-pham/{slug}', [App\Http\Controllers\HomeController::class, 'addProductToCart'])->name('product.cart.add');
     Route::post('/gio-hang/cap-nhat-san-pham', [App\Http\Controllers\HomeController::class, 'updateProductCart'])->name('product.cart.update');
     Route::get('/ruou-vang', [App\Http\Controllers\HomeController::class, 'ruouVang'])->name('ruou-vang')->middleware('cacheResponse:300');
-    Route::get('/ruou-vang/{slug}', [App\Http\Controllers\HomeController::class, 'product'])->name('product.show');
+    // Route::get('/ruou-vang/{slug}', [App\Http\Controllers\HomeController::class, 'product'])->name('product.show');
     Route::post('/booking',  [App\Http\Controllers\HomeController::class, 'booking'])->name('booking');
     Route::get('/uu-dai-dac-biet', [App\Http\Controllers\HomeController::class, 'page'])->name('page')->where(['slug' => '[a-z0-9-_]+']);
     Route::get('/khuyen-mai', [App\Http\Controllers\HomeController::class, 'khuyenMai']);

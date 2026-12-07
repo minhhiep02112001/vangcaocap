@@ -2,6 +2,7 @@
     $allCombos = config('data.combo');
     $comboCode = request()->query('combo_code');
     $productSlug = request()->query('product_slug');
+    $cartType = request()->query('cart_type', $comboCode ? 'combo' : ($productSlug ? 'product' : null));
     $cartCombos = $allCombos;
     $isProductCart = false;
 
@@ -21,26 +22,10 @@
         ]);
     }
 
-    if ($productSlug) {
-        $product = collect(config('data.config_product.categories.ruou_vang.products', []))
-            ->firstWhere('slug', $productSlug);
-        if (is_array($product)) {
-            $productCode = 'product_' . $product['slug'];
-            $cartCombos = [
-                $productCode => [
-                    'code' => $productCode,
-                    'name' => $product['name'],
-                    'description' => $product['details'] ?? '',
-                    'price' => (int) $product['price'],
-                    'image' => $product['image'],
-                ],
-            ];
-            $isProductCart = true;
-        }
-    }
-
     $productCart = session('product_cart', []);
-    if (is_array($productCart) && count($productCart) > 0) {
+    // Combo URLs represent a separate checkout flow. Only load the session
+    // product cart when this request is not explicitly opening a combo cart.
+    if ($cartType !== 'combo' && empty($comboCode) && is_array($productCart) && count($productCart) > 0) {
         $productItems = [];
         foreach ($productCart as $slug => $quantity) {
             $product = collect(config('data.config_product.categories.ruou_vang.products', []))
@@ -78,7 +63,9 @@
         $defaultFormType = array_key_first($cartCombos);
     }
     $comboPicker = [];
-    if (empty($comboCode) && ! $isProductCart) {
+    if ($cartType === 'product' && ! $isProductCart) {
+        $cartCombos = [];
+    } elseif (empty($comboCode) && ! $isProductCart) {
         $cartCombos = [];
         $comboPicker = $allCombos;
     }
@@ -152,7 +139,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <h1 class="font-playfair text-3xl md:text-4xl font-bold text-gray-900 mb-2">Giỏ hàng</h1>
         <p class="text-gray-600 mb-8">
-            @if ($isProductCart)
+            @if ($isProductCart || $cartType === 'product')
                 Sản phẩm bạn chọn trong giỏ hàng.
                 <a id="buy-more-products" href="{{ route('ruou-vang') }}" class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
             @elseif ($comboCode && count($cartCombos) === 1)
@@ -258,7 +245,7 @@
                                             </p>
                                             <div class="sm:col-span-2 flex justify-center">
                                                 <div
-                                                    class="inline-flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                                    class="inline-flex items-center border border-gray-200 rounded-lg ">
                                                     <button type="button"
                                                         class="qty-minus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100"
                                                         aria-label="Giảm số lượng">
@@ -274,6 +261,20 @@
                                                         <i class="ri-add-line text-lg"></i>
                                                     </button>
                                                 </div>
+                                                @if (str_starts_with((string) $key, 'product_'))
+                                                    <button type="button"
+                                                        class="remove-product ml-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                                                        aria-label="Xóa {{ $combo['name'] }} khỏi giỏ hàng"
+                                                        title="Xóa sản phẩm">
+                                                        <i class="ri-delete-bin-line text-lg" aria-hidden="true"></i>
+                                                    </button>
+                                                @else
+                                                    <a href="{{ route('gio-hang', ['cart_type' => 'combo']) }}"
+                                                        class="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                                                        aria-label="Xóa combo khỏi giỏ hàng" title="Xóa combo">
+                                                        <i class="ri-delete-bin-line text-lg" aria-hidden="true"></i>
+                                                    </a>
+                                                @endif
                                             </div>
                                             <p class="sm:col-span-2 text-right font-bold text-primary line-total">
                                                 {{ $formatPrice($linePrice) }}
@@ -393,6 +394,15 @@
                         </div>
                     </aside>
                 @endif
+            </div>
+        @else
+            <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm">
+                <i class="ri-shopping-bag-3-line text-4xl text-gray-300" aria-hidden="true"></i>
+                <p class="mt-3 text-gray-600">Giỏ sản phẩm hiện đang trống.</p>
+                <a href="{{ route('ruou-vang') }}"
+                    class="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90">
+                    Tiếp tục mua sản phẩm
+                </a>
             </div>
         @endif
     </main>
@@ -565,7 +575,7 @@
             function persistProductCart() {
                 const productRows = Array.from(document.querySelectorAll('.cart-row'))
                     .filter((row) => row.dataset.comboKey?.startsWith('product_'));
-                if (productRows.length === 0) {
+                if (productRows.length === 0 && !@json($isProductCart)) {
                     return Promise.resolve();
                 }
 
@@ -661,6 +671,16 @@
             }
 
             document.querySelectorAll('.cart-row').forEach((row) => {
+                row.querySelector('.remove-product')?.addEventListener('click', async () => {
+                    row.remove();
+                    syncLineTotals();
+                    updateFormType();
+                    await persistProductCart();
+                    if (!document.querySelector('.cart-row')) {
+                        window.location.reload();
+                    }
+                });
+
                 const input = row.querySelector('.qty-input');
                 if (!input) {
                     return;
