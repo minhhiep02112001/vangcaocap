@@ -2,7 +2,8 @@
     $currency = config('data.currency', 'VNĐ');
     $formatPrice = fn(int $amount): string => number_format($amount, 0, ',', '.') . ' ' . $currency;
     $details = preg_split('/\r\n|\r|\n/', (string) ($product['details'] ?? ''));
-    $originalPrice = (int) (round(((int) $product['price'] * 1.25) / 1000) * 1000);
+    $product['price'] = (int) round((int) $product['original_price'] * 0.75);
+    $originalPrice = (int) $product['original_price'];
     $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
 @endphp
 <!DOCTYPE html>

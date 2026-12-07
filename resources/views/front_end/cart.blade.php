@@ -38,7 +38,8 @@
                 'code' => $productCode,
                 'name' => $product['name'],
                 'description' => $product['details'] ?? '',
-                'price' => (int) $product['price'],
+                'price' => (int) round((int) $product['original_price'] * 0.75),
+                'original_price' => (int) $product['original_price'],
                 'image' => $product['image'],
                 'quantity' => min(99, max(1, (int) $quantity)),
             ];
@@ -168,7 +169,7 @@
                                     $listPrice = (int) ($combo['list_price'] ?? $combo['price']);
                                     $linePrice = (int) $combo['price'];
                                     $isProduct = str_starts_with((string) $key, 'product_');
-                                    $originalPrice = (int) (round(($linePrice * 1.25) / 1000) * 1000);
+                                    $originalPrice = (int) ($combo['original_price'] ?? $linePrice);
                                     $rowComboKey = $isIncluded ? 'combo_1' : $key;
                                 @endphp
                                 @if ($isIncluded)

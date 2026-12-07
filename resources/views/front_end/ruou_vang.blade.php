@@ -130,7 +130,7 @@
                         @break
                     @endif
                     @php
-                        $originalPrice = (int) (round(((int) $product['price'] * 1.25) / 1000) * 1000);
+                        $product['price'] = (int) round($product['original_price'] * 0.75);
                         $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
                     @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
@@ -173,7 +173,13 @@
                                             <span>{{ $originParts[1] }}</span>
                                         </li>
                                     @endif
-
+                                    @if (!empty($product['brand']))
+                                        <li class="flex items-start gap-2">
+                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
+                                                aria-hidden="true"></i>
+                                            <span>{{ $product['brand'] }}</span>
+                                        </li>
+                                    @endif
                                     <li class="flex items-start gap-2">
                                         <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>
@@ -185,13 +191,7 @@
                                         <span>{{ $product['type'] }}</span>
                                     </li>
 
-                                    @if (!empty($product['brand']))
-                                        <li class="flex items-start gap-2">
-                                            <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
-                                                aria-hidden="true"></i>
-                                            <span>{{ $product['brand'] }}</span>
-                                        </li>
-                                    @endif
+
                                     <li class="flex items-start gap-2">
                                         <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
                                         <span class="line-clamp-1">{{ $product['grape'] }}</span>
@@ -208,7 +208,7 @@
                                 </p>
                                 <div class="mt-2 flex flex-wrap items-center gap-1.5">
                                     <span class="text-[11px] text-gray-400 line-through sm:text-xs">
-                                        {{ $formatPrice($originalPrice) }}
+                                        {{ $formatPrice($product['original_price']) }}
                                     </span>
                                     <span
                                         class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-25%</span>
