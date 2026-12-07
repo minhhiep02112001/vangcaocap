@@ -167,6 +167,8 @@
                                     $isIncluded = !empty($combo['included_in_combo_2']);
                                     $listPrice = (int) ($combo['list_price'] ?? $combo['price']);
                                     $linePrice = (int) $combo['price'];
+                                    $isProduct = str_starts_with((string) $key, 'product_');
+                                    $originalPrice = (int) (round(($linePrice * 1.25) / 1000) * 1000);
                                     $rowComboKey = $isIncluded ? 'combo_1' : $key;
                                 @endphp
                                 @if ($isIncluded)
@@ -218,7 +220,12 @@
                                                 @else
                                                     <p
                                                         class="text-sm text-gray-600 mt-2 sm:hidden line-total-mobile font-medium">
-                                                        {{ $formatPrice($linePrice) }} × 1
+                                                        @if ($isProduct)
+                                                            <span class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
+                                                            <span class="current-line-mobile">{{ $formatPrice($linePrice) }} × 1</span>
+                                                        @else
+                                                            {{ $formatPrice($linePrice) }} × 1
+                                                        @endif
                                                     </p>
                                                 @endif
                                             </div>
@@ -241,7 +248,12 @@
                                         @else
                                             <p
                                                 class="hidden sm:block sm:col-span-2 text-center font-medium text-gray-800 unit-price">
-                                                {{ $formatPrice($linePrice) }}
+                                                @if ($isProduct)
+                                                    <span class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
+                                                    <span class="block">{{ $formatPrice($linePrice) }}</span>
+                                                @else
+                                                    {{ $formatPrice($linePrice) }}
+                                                @endif
                                             </p>
                                             <div class="sm:col-span-2 flex justify-center">
                                                 <div
@@ -551,7 +563,7 @@
                     const lineTotal = price * qty;
                     const formatted = formatPrice(lineTotal);
                     const lineEl = row.querySelector('.line-total');
-                    const mobileEl = row.querySelector('.line-total-mobile');
+                    const mobileEl = row.querySelector('.current-line-mobile') || row.querySelector('.line-total-mobile');
                     const unitPrice = formatPrice(price);
                     if (lineEl) lineEl.textContent = formatted;
                     if (mobileEl) mobileEl.textContent = unitPrice + ' × ' + qty;
