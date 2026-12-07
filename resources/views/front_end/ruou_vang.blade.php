@@ -127,6 +127,10 @@
                 height: 1.2rem;
             }
         }
+
+        .home-btn-register {
+            background: #1877b6!important;
+        }
     </style>
 </head>
 
@@ -145,18 +149,18 @@
         </section>
 
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 my-3">
+        <div class="max-w-7xl mx-auto  my-5">
             <a href="./gio-hang?combo_code=combo_3"
                 class="home-btn-register home-btn-register--rounded home-btn-register--with-icon home-btn-register--desk-oneline text-sm sm:text-xl md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                 <img src="{{ asset('assets/button_point.png') }}" alt=""
-                                class="home-btn-register__icon" width="20" height="20" decoding="async">
+                <img src="{{ asset('assets/button_point.png') }}" alt="" class="home-btn-register__icon"
+                    width="20" height="20" decoding="async">
                 <span class="home-btn-register__text">
                     <span>Mua Ngay</span>
                 </span>
             </a>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <div class="max-w-7xl mx-auto pb-4 sm:pb-6 lg:pb-8 pb-6 sm:pb-10">
             <header class="mb-6 sm:mb-8">
                 <h1 class="font-playfair text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">
                     {{ $category['title'] ?? 'Rượu Vang' }}
@@ -284,8 +288,8 @@
                                     <span class="text-[11px] text-gray-400 line-through sm:text-xs">
                                         {{ $formatPrice($product['original_price']) }}
                                     </span>
-                                    <span
-                                        class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-{{ $tyle }}%</span>
+                                    {{-- <span
+                                        class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-700">-{{ $tyle }}%</span> --}}
                                 </div>
                                 <p class="text-base font-bold text-primary sm:text-lg">
                                     {{ $formatPrice((int) $product['price']) }}
