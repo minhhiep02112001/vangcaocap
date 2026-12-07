@@ -219,7 +219,7 @@
                                 </a>
                                 <div
                                     class=" grid grid-cols-4 lg:grid-cols-4 gap-2 sm:gap-3 mt-2 ">
-                                    <h4 class="text-[11px] md:text-[13px] text-primary col-span-4">
+                                    <h4 class="text-[11px] text-primary col-span-4">
                                         Liên hệ nếu mua số lượng lớn
                                     </h4>
 
