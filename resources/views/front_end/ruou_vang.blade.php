@@ -154,15 +154,7 @@
                                     {{ $product['name'] }}
                                 </a>
                                 <ul class="space-y-1 text-xs sm:text-[13px] text-gray-600 flex-1">
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
-                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
-                                    </li>
-                                    <li class="flex items-start gap-2">
-                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
-                                            aria-hidden="true"></i>
-                                        <span>{{ $product['type'] }}</span>
-                                    </li>
+
                                     @if (!empty($product['brand']))
                                         <li class="flex items-start gap-2">
                                             <i class="ri-award-line text-brandGreen shrink-0 mt-0.5"
@@ -170,10 +162,22 @@
                                             <span>{{ $product['brand'] }}</span>
                                         </li>
                                     @endif
+
+
+
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <span class="line-clamp-1">{{ $product['grape'] }}</span>
+                                    </li>
                                     <li class="flex items-start gap-2">
                                         <i class="ri-global-line text-brandGreen shrink-0 mt-0.5"
                                             aria-hidden="true"></i>
                                         <span>{{ $originParts[0] ?? $product['origin'] }}</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <i class="ri-goblet-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
+                                        <span>{{ $product['type'] }}</span>
                                     </li>
                                     @if (!empty($originParts[1]))
                                         <li class="flex items-start gap-2">
@@ -211,7 +215,7 @@
 
                                 <a href="{{ route('product.show', ['slug' => $product['slug']]) }}"
                                     class="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-xs font-semibold text-primary transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-md hover:shadow-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30">
-                                    Liên hệ
+                                    Mua ngay
                                 </a>
                             </div>
                         </div>
