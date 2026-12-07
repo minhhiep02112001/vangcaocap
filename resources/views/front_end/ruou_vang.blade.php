@@ -69,6 +69,64 @@
         .font-playfair {
             font-family: Playfair Display, serif;
         }
+
+        .home-btn-register {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: min(100%, 32rem);
+            min-height: 3.5rem;
+            margin-inline: auto;
+            padding: 0.85rem 1.5rem;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #8c1c2c, #b3263c);
+            color: #fff;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(140, 28, 44, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .home-btn-register:hover {
+            background: linear-gradient(135deg, #741522, #981d31);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(140, 28, 44, 0.38);
+        }
+
+        .home-btn-register:active {
+            transform: translateY(0);
+        }
+
+        .home-btn-register__icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            flex: 0 0 auto;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .home-btn-register__text {
+            line-height: inherit;
+        }
+
+        @media (max-width: 640px) {
+            .home-btn-register {
+                min-height: 3rem;
+                padding: 0.75rem 1rem;
+                gap: 0.35rem;
+            }
+
+            .home-btn-register__icon {
+                width: 1.2rem;
+                height: 1.2rem;
+            }
+        }
     </style>
 </head>
 
@@ -83,7 +141,20 @@
             <div
                 class="absolute inset-0 bg-gradient-to-t from-[#4f0710]/65 via-transparent to-transparent md:bg-gradient-to-r md:from-[#5f0712]/35 md:via-transparent md:to-transparent">
             </div>
+
         </section>
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 my-3">
+            <a href="./gio-hang?combo_code=combo_3"
+                class="home-btn-register home-btn-register--rounded home-btn-register--with-icon home-btn-register--desk-oneline text-sm sm:text-xl md:text-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                 <img src="{{ asset('assets/button_point.png') }}" alt=""
+                                class="home-btn-register__icon" width="20" height="20" decoding="async">
+                <span class="home-btn-register__text">
+                    <span>Mua Ngay</span>
+                </span>
+            </a>
+        </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
             <header class="mb-6 sm:mb-8">
@@ -131,7 +202,9 @@
                     @endif
                     @php
                         $originParts = array_map('trim', explode(' - ', (string) ($product['origin'] ?? ''), 2));
-                        $tyle = round((($product['original_price'] - $product['price']) / $product['original_price']) * 100);
+                        $tyle = round(
+                            (($product['original_price'] - $product['price']) / $product['original_price']) * 100,
+                        );
                     @endphp
                     <li class="product-card bg-white rounded-xl border border-gray-100 overflow-hidden transition-shadow duration-300"
                         data-price="{{ (int) $product['price'] }}" data-name="{{ $product['name'] }}"
@@ -195,7 +268,8 @@
 
 
                                     <li class="flex items-start gap-2">
-                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5" aria-hidden="true"></i>
+                                        <i class="ri-plant-line text-brandGreen shrink-0 mt-0.5"
+                                            aria-hidden="true"></i>
                                         <span class="line-clamp-1">{{ $product['grape'] }}</span>
                                     </li>
                                     <li class="flex items-start gap-2">

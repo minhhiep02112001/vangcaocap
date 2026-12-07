@@ -170,7 +170,7 @@ return [
                         'details' => "Vùng trồng nho: Manduria\nXuất xứ: Ý\nLoại rượu: Vang đỏ\nGiống nho: Primitivo\nNồng độ cồn: 14,5%",
                         'badges' => [],
                     ],
-                     [
+                    [
                         'slug' => '11-chateau-guillemin-gc',
                         'name' => 'CHATEAU GUILLEMIN GC',
                         'image' => '/assets/products/11-chateau-guillemin-gc.jpg',
@@ -325,6 +325,13 @@ return [
             'price' => 18000000,
             'description' => 'Trả 1 được 8',
             'image' => '/assets/images/banner_combo_1.jpg',
-        ]
+        ],
+        'combo_3' => [
+            'code' => 'combo_3',
+            'name' => 'Siêu Combo 2027 - Tổng thanh toán chỉ 11tr700',
+            'price' => 11700000,
+            'description' => '06 chai don panfilo + 06 chai elttra + 12 bộ hộp túi',
+            'image' => '/assets/uploads/banner-ruou-vang-1.jpg',
+        ],
     ]
 ];
