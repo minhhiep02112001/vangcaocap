@@ -1,8 +1,10 @@
 @php
     $allCombos = config('data.combo');
+    $quaTetByCode = collect(config('data.qua_tet', []))->keyBy('code')->all();
     $comboCode = request()->query('combo_code');
+    $quaTetCode = request()->query('qua_tet_code');
     $productSlug = request()->query('product_slug');
-    $cartType = request()->query('cart_type', $comboCode ? 'combo' : ($productSlug ? 'product' : null));
+    $cartType = request()->query('cart_type', ($comboCode || $quaTetCode) ? 'combo' : ($productSlug ? 'product' : null));
     $cartCombos = $allCombos;
     $isProductCart = false;
 
@@ -11,6 +13,10 @@
         if ($filtered->isNotEmpty()) {
             $cartCombos = $filtered->all();
         }
+    }
+
+    if ($quaTetCode && isset($quaTetByCode[$quaTetCode])) {
+        $cartCombos = [$quaTetCode => $quaTetByCode[$quaTetCode]];
     }
 
     if ($comboCode === 'combo_2' && isset($cartCombos['combo_2'], $allCombos['combo_1'])) {
@@ -25,7 +31,7 @@
     $productCart = session('product_cart', []);
     // Combo URLs represent a separate checkout flow. Only load the session
     // product cart when this request is not explicitly opening a combo cart.
-    if ($cartType !== 'combo' && empty($comboCode) && is_array($productCart) && count($productCart) > 0) {
+    if ($cartType !== 'combo' && empty($comboCode) && empty($quaTetCode) && is_array($productCart) && count($productCart) > 0) {
         $productItems = [];
         foreach ($productCart as $slug => $quantity) {
             $product = collect(config('data.config_product.categories.ruou_vang.products', []))
@@ -58,7 +64,9 @@
     };
 
     $defaultFormType = 'combo_cart';
-    if (!empty($comboCode) && isset($allCombos[$comboCode])) {
+    if (!empty($quaTetCode) && isset($quaTetByCode[$quaTetCode])) {
+        $defaultFormType = $quaTetCode;
+    } elseif (!empty($comboCode) && isset($allCombos[$comboCode])) {
         $defaultFormType = $comboCode;
     } elseif (count($cartCombos) === 1) {
         $defaultFormType = array_key_first($cartCombos);
@@ -66,7 +74,7 @@
     $comboPicker = [];
     if ($cartType === 'product' && ! $isProductCart) {
         $cartCombos = [];
-    } elseif (empty($comboCode) && ! $isProductCart) {
+    } elseif (empty($comboCode) && empty($quaTetCode) && ! $isProductCart) {
         $cartCombos = [];
         $comboPicker = $allCombos;
     }
@@ -143,6 +151,8 @@
             @if ($isProductCart || $cartType === 'product')
                 Sản phẩm bạn chọn trong giỏ hàng.
                 <a id="buy-more-products" href="{{ route('ruou-vang') }}" class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
+            @elseif ($quaTetCode && count($cartCombos) === 1)
+                Hộp quà Tết bạn chọn.
             @elseif ($comboCode && count($cartCombos) === 1)
                 Combo bạn chọn từ trang chủ.
             @else
@@ -380,7 +390,7 @@
                     </div>
                 </div>
 
-                @if (!empty($comboCode) || $isProductCart)
+                @if (!empty($comboCode) || !empty($quaTetCode) || $isProductCart)
                     <aside class="lg:col-span-1">
                         <div class="bg-white rounded-2xl shadow-md p-6 sticky top-28">
                             <h2 class="font-playfair text-xl font-bold text-gray-900 mb-4">Tóm tắt đơn hàng</h2>

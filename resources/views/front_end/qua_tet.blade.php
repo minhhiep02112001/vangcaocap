@@ -187,6 +187,69 @@
                 letter-spacing: 2.5px;
             }
         }
+
+        .home-btn-register {
+            --logo-blue: #1877b6;
+            --logo-blue-dark: #1877b6;
+            display: block;
+            margin-inline: auto;
+            min-width: 60%;
+            width: fit-content;
+            max-width: 100%;
+            padding: 0.5rem 1.15rem;
+            font-weight: 700;
+            color: #fff !important;
+            text-decoration: none;
+            background-color: var(--logo-blue);
+            border: 2px solid var(--logo-blue-dark);
+            text-align: center;
+            line-height: 1.35;
+            letter-spacing: 0.02em;
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(24, 119, 182, 0.35);
+        }
+
+        .home-btn-register:hover {
+            background-color: var(--logo-blue-dark);
+            color: #fff !important;
+            cursor: pointer;
+        }
+
+        .home-btn-register.home-btn-register--with-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+        }
+
+        .home-btn-register__icon {
+            flex-shrink: 0;
+            width: 1.35rem;
+            height: 1.35rem;
+            object-fit: contain;
+            pointer-events: none;
+        }
+
+        .home-btn-register--pill {
+            border-radius: 9999px;
+        }
+
+        @media (max-width: 767px) {
+            .home-btn-register {
+                min-width: 0;
+                width: 100%;
+                padding: 0.45rem 0.65rem;
+            }
+
+            .home-btn-register.home-btn-register--with-icon {
+                gap: 0.2rem;
+            }
+
+            .home-btn-register__icon {
+                width: 1.1rem;
+                height: 1.1rem;
+            }
+        }
     </style>
 </head>
 
@@ -230,7 +293,7 @@
     </header>
     <!-- Wine Education Banner -->
     <section
-        class="py-12 mt-[80px] h-[220px] md:h-[750px] lg:h-[950px] flex items-center
+        class="py-12 mt-[80px] h-[110px] md:h-[550px]  flex items-center
          bg-[url('./images/banner_qua_tet.jpg')]
          md:bg-[url('./images/banner_qua_tet_desk.jpg')]
          bg-cover bg-center">
@@ -269,8 +332,15 @@
                                         <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
                                             {{ $product['name'] }}
                                         </h3>
-                                        <p class="text-xl font-semibold text-[#0f0e0e] text-center my-2">{{ $product['description'] }}</p>
-                                        <p class="text-xl font-semibold text-primary text-center mb-4">{{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
+                                        <p class="text-xl font-semibold text-[#0f0e0e] text-center my-2">{!! $product['description'] !!} </p>
+                                        <p class="text-xl font-semibold text-primary text-center mb-3">Tổng: {{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
+                                        <a href="{{ route('gio-hang', ['qua_tet_code' => $product['code']]) }}"
+                                            class="home-btn-register home-btn-register--pill home-btn-register--with-icon text-sm sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                            <img src="{{ asset('assets/button_point.png') }}" alt=""
+                                                class="home-btn-register__icon" width="20" height="20"
+                                                decoding="async">
+                                            <span class="home-btn-register__text">Mua Ngay</span>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -280,7 +350,7 @@
             </div>
         </div>
     </section>
-
+{{--
     <section class="py-10 relative overflow-hidden"
         style="background-image: url('./assets/uploads/201b5a32936c69ad19ba28013da9b877.jpg')">
         <div class="absolute inset-0 wine-gradient opacity-90"></div>
@@ -355,7 +425,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> --}}
 
     {{-- <section class="py-10 relative overflow-hidden "
         style="background-image: url('./assets/images/banner_sale_1.jpg') ; background-size:cover;"
