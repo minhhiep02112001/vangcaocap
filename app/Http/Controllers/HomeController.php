@@ -222,6 +222,25 @@ class HomeController extends Controller
         return ($combo['name'] ?? $comboKey) . ": {$qty} combo ({$price} VNĐ)";
     }
 
+    protected function quaTetItemFromConfig(string $code): ?array
+    {
+        $item = collect(config('data.qua_tet', []))->firstWhere('code', $code);
+
+        return is_array($item) ? $item : null;
+    }
+
+    protected function defaultQuaTetOrderLine(string $code, int $qty): string
+    {
+        $item = $this->quaTetItemFromConfig($code);
+        if ($item === null) {
+            return "{$code}: {$qty} hộp";
+        }
+
+        $price = number_format((int) ($item['price'] ?? 0), 0, ',', '.');
+
+        return ($item['name'] ?? $code) . ": {$qty} hộp ({$price} VNĐ)";
+    }
+
     protected function resolveBookingNote(Request $request, array $input): string
     {
         $summary = trim((string) $request->input('order_summary', ''));
@@ -251,6 +270,10 @@ class HomeController extends Controller
 
         if ($comboKey !== null) {
             return $this->defaultComboOrderLine($comboKey, $qty);
+        }
+
+        if (str_starts_with($formType, 'qua_tet_')) {
+            return $this->defaultQuaTetOrderLine($formType, $qty);
         }
 
         if ($formType === 'combo_cart') {

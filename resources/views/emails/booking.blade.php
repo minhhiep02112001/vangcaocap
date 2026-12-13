@@ -27,7 +27,12 @@
          @break
 
          @default
+         @if (is_string($form) && str_starts_with($form, 'qua_tet_'))
+         @php $quaTetItem = collect(config('data.qua_tet', []))->firstWhere('code', $form); @endphp
+         {{ $quaTetItem['name'] ?? $form }}
+         @else
          {{ $form }}
+         @endif
          @break
          @endswitch
      </h3>

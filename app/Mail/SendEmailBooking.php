@@ -44,6 +44,15 @@ class SendEmailBooking extends Mailable
             }
         }
 
+        if (str_starts_with($formType, 'qua_tet_')) {
+            $item = $this->quaTetFromConfig($formType);
+            if ($item !== null) {
+                return 'Hộp quà Tết: ' . ($item['name'] ?? $formType);
+            }
+
+            return 'Hộp quà Tết';
+        }
+
         return match ($this->booking->form_type) {
             'combo_1' => 'Combo 1',
             'combo_2' => 'Combo 2',
@@ -68,10 +77,13 @@ class SendEmailBooking extends Mailable
         if (! empty($this->booking->email) && filter_var($this->booking->email, FILTER_VALIDATE_EMAIL)) {
             $replyTo[] = new Address($this->booking->email, (string) $this->booking->name);
         } 
-        $subjectTag = match ($this->booking->form_type) {
+        $rawFormType = (string) ($this->booking->form_type ?? '');
+        $subjectTag = match ($rawFormType) {
             'combo_1', 'form_1' => '[COMBO 1] ',
             'combo_2', 'form_2' => '[COMBO 2] ',
-            default => '',
+            default => preg_match('/^qua_tet_(\d+)$/i', $rawFormType, $m)
+                ? '[QUÀ TẾT ' . $m[1] . '] '
+                : '',
         };
 
         return new Envelope(
@@ -94,6 +106,13 @@ class SendEmailBooking extends Mailable
     /**
      * Đọc combo từ config/data.php; thiếu config (VPS cũ, chưa deploy file) vẫn không throw.
      */
+    protected function quaTetFromConfig(string $code): ?array
+    {
+        $item = collect(config('data.qua_tet', []))->firstWhere('code', $code);
+
+        return is_array($item) ? $item : null;
+    }
+
     protected function comboFromConfig(string $comboKey): array
     {
         $combo = config("data.combo.{$comboKey}");

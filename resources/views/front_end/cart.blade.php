@@ -201,13 +201,10 @@
                                             <div>
                                                 @php
                                                     $comboLabel = 'Combo';
-                                                    if (
-                                                        preg_match(
-                                                            '/combo_(\d+)/',
-                                                            (string) ($combo['code'] ?? $key),
-                                                            $m,
-                                                        )
-                                                    ) {
+                                                    $rowCode = (string) ($combo['code'] ?? $key);
+                                                    if (str_starts_with($rowCode, 'qua_tet_')) {
+                                                        $comboLabel = 'Quà Tết';
+                                                    } elseif (preg_match('/combo_(\d+)/', $rowCode, $m)) {
                                                         $comboLabel = 'Combo ' . $m[1];
                                                     }
                                                 @endphp
@@ -620,13 +617,23 @@
                 }).catch(() => {});
             }
 
+            function cartItemUnitLabel(key) {
+                if (key?.startsWith('product_')) {
+                    return 'sản phẩm';
+                }
+                if (key?.startsWith('qua_tet_')) {
+                    return 'hộp';
+                }
+                return 'combo';
+            }
+
             function buildOrderNote() {
                 const {
                     lines,
                     subtotal
                 } = getCartState();
                 const parts = lines.map((l) => {
-                    const itemLabel = l.key?.startsWith('product_') ? 'sản phẩm' : 'combo';
+                    const itemLabel = cartItemUnitLabel(l.key);
                     if (l.listValue) {
                         return l.name + ': ' + l.qty + ' combo (trị giá ' + formatPrice(l.listValue) + ' → ' +
                             formatPrice(0) + ')';
@@ -642,7 +649,8 @@
                     const qty = billable.querySelector('.qty-input')?.value || '1';
                     const price = parseInt(billable.dataset.price, 10) || 0;
                     const lineTotal = price * (parseInt(qty, 10) || 1);
-                    return name + ': ' + qty + ' combo (' + formatPrice(lineTotal) + ')\n\nTổng: ' +
+                    const unitLabel = cartItemUnitLabel(billable.dataset.comboKey);
+                    return name + ': ' + qty + ' ' + unitLabel + ' (' + formatPrice(lineTotal) + ')\n\nTổng: ' +
                         formatPrice(lineTotal);
                 }
                 return '';
