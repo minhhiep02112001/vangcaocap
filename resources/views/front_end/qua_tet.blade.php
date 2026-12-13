@@ -243,241 +243,40 @@
             style="background: radial-gradient(circle at 70% 30%, #8B1538 0%, transparent 50%)"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative" id="product">
             <div class="grid lg:grid-cols-2 gap-2 items-center">
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class="flex transition-transform duration-300">
-                            <div class="w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-tet-sum-vay.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
+                @foreach (config('data.qua_tet') as $product)
+                    <div class="relative">
+                        <div class="product-carousel overflow-hidden">
+                            <div class="flex transition-transform duration-300">
+                                <div class="w-full flex-shrink-0 pb-4">
+                                    <div
+                                        class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
+                                        <!-- box để center -->
+                                        <div class="product-slide">
+                                            <div class="absolute inset-0 flex items-center justify-center">
+                                                <img src="{{ asset($product['image']) }}" alt=""
+                                                    class="absolute w-full h-full object-cover object-center" />
+                                            </div>
+                                        </div>
+                                        <div class="product-slide">
+                                            <div class="absolute inset-0 flex items-center justify-center">
+                                                <img src="{{ asset($product['image']) }}" alt=""
+                                                    class="absolute w-full h-full object-cover object-center" />
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-sum-vay-2.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
 
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Tết Sum Vầy
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">599.000 VNĐ</p>
+                                    <div>
+                                        <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
+                                            {{ $product['name'] }}
+                                        </h3>
+                                        <p class="text-xl font-semibold text-[#0f0e0e] text-center my-2">{{ $product['description'] }}</p>
+                                        <p class="text-xl font-semibold text-primary text-center mb-4">{{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class="flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-tet-sac-xuan.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-sac-xuan-2.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff] ">
-                                        Hộp Quà Tết Sắc Xuân
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">799.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-nhu-y-1.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-nhu-y-2.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Tết Như Ý
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">850.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-tet-cat-tuong.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-cat-tuong-2.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Tết Cát Tường
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">1.350.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-ruou-vang-paradise.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Rượu Vang Paradise
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">550.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-ruou-vang-elettra.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Rượu Vang Elettra
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">880.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-ruou-vang-guillemin.jpg" alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Rượu Vang Guillemin
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">1.650.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <div class="relative">
-                    <div class="product-carousel overflow-hidden">
-                        <div class=" flex transition-transform duration-300">
-                            <div class=" w-full flex-shrink-0 pb-4">
-                                <div
-                                    class="product-slides relative h-[250px] sm:h-[400px] rounded-2xl overflow-hidden shadow-2xl bg-white mb-3">
-                                    <!-- box để center -->
-                                    <div class="product-slide">
-                                        <div class="absolute inset-0 flex items-center justify-center">
-                                            <img src="/assets/qua_tet/hop-qua-ruou-vang-don-panfilo.jpg"
-                                                alt=""
-                                                class="absolute w-full h-full object-cover object-center" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
-                                        Hộp Quà Rượu Vang Don Panfilo
-                                    </h3>
-                                    <p class="text-xl font-semibold text-primary text-center mb-4">1.850.000 VNĐ</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
