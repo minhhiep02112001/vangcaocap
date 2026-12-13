@@ -9,7 +9,7 @@
     $comboCode = request()->query('combo_code');
     $quaTetCode = request()->query('qua_tet_code');
     $productSlug = request()->query('product_slug');
-    $cartType = request()->query('cart_type', ($comboCode || $quaTetCode) ? 'combo' : ($productSlug ? 'product' : null));
+    $cartType = request()->query('cart_type', $comboCode || $quaTetCode ? 'combo' : ($productSlug ? 'product' : null));
     $cartCombos = $allCombos;
     $isProductCart = false;
 
@@ -36,11 +36,19 @@
     $productCart = session('product_cart', []);
     // Combo URLs represent a separate checkout flow. Only load the session
     // product cart when this request is not explicitly opening a combo cart.
-    if ($cartType !== 'combo' && empty($comboCode) && empty($quaTetCode) && is_array($productCart) && count($productCart) > 0) {
+    if (
+        $cartType !== 'combo' &&
+        empty($comboCode) &&
+        empty($quaTetCode) &&
+        is_array($productCart) &&
+        count($productCart) > 0
+    ) {
         $productItems = [];
         foreach ($productCart as $slug => $quantity) {
-            $product = collect(config('data.config_product.categories.ruou_vang.products', []))
-                ->firstWhere('slug', $slug);
+            $product = collect(config('data.config_product.categories.ruou_vang.products', []))->firstWhere(
+                'slug',
+                $slug,
+            );
             if (!is_array($product)) {
                 continue;
             }
@@ -77,9 +85,9 @@
         $defaultFormType = array_key_first($cartCombos);
     }
     $comboPicker = [];
-    if ($cartType === 'product' && ! $isProductCart) {
+    if ($cartType === 'product' && !$isProductCart) {
         $cartCombos = [];
-    } elseif (empty($comboCode) && empty($quaTetCode) && ! $isProductCart) {
+    } elseif (empty($comboCode) && empty($quaTetCode) && !$isProductCart) {
         $cartCombos = [];
         $comboPicker = $allCombos;
     }
@@ -155,11 +163,12 @@
         <p class="text-gray-600 mb-8">
             @if ($isProductCart || $cartType === 'product')
                 Sản phẩm bạn chọn trong giỏ hàng.
-                <a id="buy-more-products" href="{{ route('ruou-vang') }}" class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
+                <a id="buy-more-products" href="{{ route('ruou-vang') }}"
+                    class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
             @elseif ($quaTetCode && count($cartCombos) === 1)
                 Hộp quà Tết bạn chọn.
-                <span class="block text-sm text-gray-600 mt-1">1 hộp: 10% · 2–9: 15% · 10–19: 20% · 20–49: 25% · 50–99: 30% · từ 100: 35%</span>
-                <span id="qua-tet-active-discount" class="block text-sm font-semibold text-[#0E5E22] mt-1">Đang áp dụng: giảm {{ $quaTetDiscountPercent }}% cho {{ $initialQuaTetQty }} hộp</span>
+                <span id="qua-tet-active-discount" class="block text-sm font-semibold text-[#0E5E22] mt-1">Đang áp dụng:
+                    giảm {{ $quaTetDiscountPercent }}% cho {{ $initialQuaTetQty }} hộp</span>
             @elseif ($comboCode && count($cartCombos) === 1)
                 Combo bạn chọn từ trang chủ.
             @else
@@ -187,7 +196,8 @@
                                     $linePrice = (int) $combo['price'];
                                     $isProduct = str_starts_with((string) $key, 'product_');
                                     $isQuaTet = str_starts_with((string) $key, 'qua_tet_');
-                                    $originalPrice = (int) ($combo['original_price'] ?? $combo['list_price'] ?? $linePrice);
+                                    $originalPrice =
+                                        (int) ($combo['original_price'] ?? ($combo['list_price'] ?? $linePrice));
                                     $showListPrice = $isProduct || ($isQuaTet && $originalPrice > $linePrice);
                                     $rowComboKey = $isIncluded ? 'combo_1' : $key;
                                 @endphp
@@ -247,10 +257,14 @@
                                                             <span
                                                                 class="mobile-list-unit block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
                                                             <span
-                                                                class="current-line-mobile">{{ $formatPrice($linePrice) }} × 1</span>
+                                                                class="current-line-mobile">{{ $formatPrice($linePrice) }}
+                                                                × 1</span>
                                                         @elseif ($showListPrice && $originalPrice > $linePrice)
-                                                            <span class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
-                                                            <span class="current-line-mobile">{{ $formatPrice($linePrice) }} × 1</span>
+                                                            <span
+                                                                class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
+                                                            <span
+                                                                class="current-line-mobile">{{ $formatPrice($linePrice) }}
+                                                                × 1</span>
                                                         @else
                                                             {{ $formatPrice($linePrice) }} × 1
                                                         @endif
@@ -279,9 +293,11 @@
                                                 @if ($isQuaTet)
                                                     <span
                                                         class="unit-price-list block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
-                                                    <span class="unit-price-sale block">{{ $formatPrice($linePrice) }}</span>
+                                                    <span
+                                                        class="unit-price-sale block">{{ $formatPrice($linePrice) }}</span>
                                                 @elseif ($showListPrice && $originalPrice > $linePrice)
-                                                    <span class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
+                                                    <span
+                                                        class="block text-xs font-normal text-gray-400 line-through">{{ $formatPrice($originalPrice) }}</span>
                                                     <span class="block">{{ $formatPrice($linePrice) }}</span>
                                                 @else
                                                     {{ $formatPrice($linePrice) }}
@@ -297,8 +313,8 @@
                                                     </button>
                                                     <input type="number"
                                                         class="qty-input w-12 h-10 text-center border-x border-gray-200 text-gray-900 font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                                                        value="{{ max(1, (int) ($combo['quantity'] ?? 1)) }}" min="1"
-                                                        max="{{ $isQuaTet ? 999 : 99 }}"
+                                                        value="{{ max(1, (int) ($combo['quantity'] ?? 1)) }}"
+                                                        min="1" max="{{ $isQuaTet ? 999 : 99 }}"
                                                         aria-label="Số lượng">
                                                     <button type="button"
                                                         class="qty-plus w-10 h-10 flex items-center justify-center text-gray-600 hover:bg-gray-100"
@@ -433,8 +449,7 @@
                             <div
                                 class="flex justify-between text-lg font-bold text-gray-900 border-t border-gray-100 pt-4 mt-4">
                                 <span>Tổng cộng</span>
-                                <span class="text-primary"
-                                    id="grand-total">{{ $formatPrice($cartSubtotal) }}</span>
+                                <span class="text-primary" id="grand-total">{{ $formatPrice($cartSubtotal) }}</span>
                             </div>
                             <button type="button" id="btn-open-order" @disabled(count($cartCombos) === 0)
                                 class="mt-6 block w-full text-center bg-[#990e06] hover:bg-[#7a0b05] text-white py-3 rounded-full font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-[#990e06]">
@@ -689,7 +704,8 @@
                     const lineTotal = price * qty;
                     const formatted = formatPrice(lineTotal);
                     const lineEl = row.querySelector('.line-total');
-                    const mobileEl = row.querySelector('.current-line-mobile') || row.querySelector('.line-total-mobile');
+                    const mobileEl = row.querySelector('.current-line-mobile') || row.querySelector(
+                        '.line-total-mobile');
                     const unitPrice = formatPrice(price);
                     if (lineEl) lineEl.textContent = formatted;
                     if (mobileEl && !row.classList.contains('cart-row-qua-tet')) {
@@ -733,7 +749,9 @@
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify({ items })
+                    body: JSON.stringify({
+                        items
+                    })
                 }).catch(() => {});
             }
 
@@ -819,7 +837,8 @@
                 const rows = document.querySelectorAll('.cart-row');
                 if (rows.length === 1) {
                     formTypeEl.value = rows[0].dataset.comboKey;
-                } else if (rows.length > 0 && Array.from(rows).every((row) => row.dataset.comboKey?.startsWith('product_'))) {
+                } else if (rows.length > 0 && Array.from(rows).every((row) => row.dataset.comboKey?.startsWith(
+                        'product_'))) {
                     formTypeEl.value = 'product_cart';
                 } else {
                     formTypeEl.value = 'combo_cart';
