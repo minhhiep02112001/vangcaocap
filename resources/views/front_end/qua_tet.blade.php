@@ -153,6 +153,27 @@
             opacity: 1;
         }
 
+        .qua-tet-hero {
+            line-height: 0;
+            background: #fdf7f9;
+        }
+
+        .qua-tet-hero__img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: min(42vh, 220px);
+            object-fit: cover;
+            object-position: center;
+        }
+
+        @media (min-width: 768px) {
+            .qua-tet-hero__img {
+                max-height: none;
+                object-fit: contain;
+            }
+        }
+
         .banner-sale {
             min-height: 175px;
         }
@@ -193,7 +214,7 @@
             --logo-blue-dark: #1877b6;
             display: block;
             margin-inline: auto;
-            min-width: 60%;
+            min-width: 100px;
             width: fit-content;
             max-width: 100%;
             padding: 0.5rem 1.15rem;
@@ -292,11 +313,12 @@
         </div>
     </header>
     <!-- Wine Education Banner -->
-    <section
-        class="py-12 mt-[80px] h-[110px] md:h-[550px]  flex items-center
-         bg-[url('./images/banner_qua_tet.jpg')]
-         md:bg-[url('./images/banner_qua_tet_desk.jpg')]
-         bg-cover bg-center">
+    <section class="qua-tet-hero mt-[80px] w-full" aria-label="Banner quà Tết">
+        <picture class="block w-full">
+            <source media="(min-width: 768px)" srcset="{{ asset('images/banner_qua_tet_desk.jpg') }}">
+            <img src="{{ asset('images/banner_qua_tet.jpg') }}" alt="Hộp quà Tết - The Best Wine"
+                class="qua-tet-hero__img" width="1029" height="540" decoding="async" fetchpriority="high">
+        </picture>
     </section>
     <!-- Produ
      ct Introduction -->
@@ -336,9 +358,6 @@
                                         <p class="text-xl font-semibold text-primary text-center mb-3">Tổng: {{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
                                         <a href="{{ route('gio-hang', ['qua_tet_code' => $product['code']]) }}"
                                             class="home-btn-register home-btn-register--pill home-btn-register--with-icon text-sm sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                                            <img src="{{ asset('assets/button_point.png') }}" alt=""
-                                                class="home-btn-register__icon" width="20" height="20"
-                                                decoding="async">
                                             <span class="home-btn-register__text">Mua Ngay</span>
                                         </a>
                                     </div>

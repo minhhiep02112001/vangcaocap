@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\QuaTetCartDiscount;
+
 use App\Mail\SendEmailBooking;
 use App\Models\Redirect;
 use App\Repositories\Eloquent\BookingRepository;
@@ -236,9 +238,20 @@ class HomeController extends Controller
             return "{$code}: {$qty} hộp";
         }
 
-        $price = number_format((int) ($item['price'] ?? 0), 0, ',', '.');
+        $listPrice = (int) ($item['price'] ?? 0);
+        $qty = max(1, $qty);
+        $unitPrice = QuaTetCartDiscount::saleUnitPrice($listPrice, $qty);
+        $lineTotal = number_format($unitPrice * $qty, 0, ',', '.');
+        $name = $item['name'] ?? $code;
+        $percent = QuaTetCartDiscount::percentForQuantity($qty);
 
-        return ($item['name'] ?? $code) . ": {$qty} hộp ({$price} VNĐ)";
+        if ($percent > 0 && $unitPrice < $listPrice) {
+            $listTotal = number_format($listPrice * $qty, 0, ',', '.');
+
+            return "{$name}: {$qty} hộp (giảm {$percent}%: {$listTotal} VNĐ → {$lineTotal} VNĐ)";
+        }
+
+        return "{$name}: {$qty} hộp ({$lineTotal} VNĐ)";
     }
 
     protected function resolveBookingNote(Request $request, array $input): string

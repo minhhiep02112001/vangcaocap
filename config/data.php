@@ -334,6 +334,16 @@ return [
             'image' => '/assets/uploads/banner-ruou-vang-1.jpg',
         ],
     ],
+    /** Bậc giảm giá giỏ quà Tết (?qua_tet_code=...), áp dụng theo số hộp / lần mua */
+    'qua_tet_cart_discount_tiers' => [
+        ['min' => 100, 'percent' => 35],
+        ['min' => 50, 'percent' => 30],
+        ['min' => 20, 'percent' => 25],
+        ['min' => 10, 'percent' => 20],
+        ['min' => 2, 'percent' => 15],
+        ['min' => 1, 'percent' => 10],
+    ],
+
     'qua_tet' => [
         [
             'code' => 'qua_tet_1',
@@ -391,5 +401,62 @@ return [
             'description' => 'Hộp chưa rượu: 650.000VNĐ <br> Rượu vang Don Panfilo: 1.950.000vnđ',
             'image' => '/assets/uploads/qua-tet/hop-qua-so-8.jpg',
         ],
+
+        [   
+            'code' => 'qua_tet_9',
+            'name' => 'Hộp Quà Rượu Vang Moulin D\'as',
+            'price' => 395000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-9.jpg',
+        ],
+        [
+            'code' => 'qua_tet_10',
+            'name' => 'Hộp Quà Rượu Vang Petit Gautier',
+            'price' => 500000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-10.jpg',
+        ],
+        [
+            'code' => 'qua_tet_11',
+            'name' => 'Hộp Quà Rượu Vang Paradie',
+            'price' => 550000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-11.jpg',
+        ],
+        [
+            'code' => 'qua_tet_12',
+            'name' => 'Hộp Quà Rượu Vang Elettra',
+            'price' => 880000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-12.jpg',
+        ],
+        [
+            'code' => 'qua_tet_13',
+            'name' => 'Hộp Quà Rượu Vang Rodelia',
+            'price' => 850000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-13.jpg',
+        ],
+        [
+            'code' => 'qua_tet_14',
+            'name' => 'Hộp Quà Rượu Vang Club Montepulciano',
+            'price' => 680000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-14.jpg',
+        ],
+        [
+            'code' => 'qua_tet_15',
+            'name' => 'Hộp Quà Rượu Vang Ler Cerrate',
+            'price' => 1350000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-15.jpg',
+        ],
+        [
+            'code' => 'qua_tet_16',
+            'name' => 'Hộp Quà Rượu Vang Don Panfilo',
+            'price' => 395000,
+            'description' => '',
+            'image' => '/assets/uploads/qua-tet/hop-qua-so-16.jpg',
+        ], 
     ],
 ];
