@@ -44,8 +44,52 @@ class HomeController extends Controller
     }
     
     public function gioHang(Request $request)
-    { 
+    {
+        if ($request->filled('qua_tet_code')) {
+            $this->pushQuaTetToSession((string) $request->query('qua_tet_code'));
+
+            return redirect()->route('gio-hang', ['cart_type' => 'qua_tet']);
+        }
+
         return view('front_end.cart');
+    }
+
+    public function addQuaTetToCart(string $code)
+    {
+        $this->pushQuaTetToSession($code);
+
+        return redirect()->route('gio-hang', ['cart_type' => 'qua_tet']);
+    }
+
+    public function updateQuaTetCart(Request $request)
+    {
+        $catalog = collect(config('data.qua_tet', []))->keyBy('code');
+        $requestedItems = $request->input('items', []);
+        $cart = [];
+
+        foreach ($requestedItems as $code => $quantity) {
+            if (! $catalog->has($code)) {
+                continue;
+            }
+            $qty = (int) $quantity;
+            if ($qty > 0) {
+                $cart[$code] = min(999, max(1, $qty));
+            }
+        }
+
+        session(['qua_tet_cart' => $cart]);
+
+        return response()->json(['success' => true]);
+    }
+
+    protected function pushQuaTetToSession(string $code): void
+    {
+        $item = collect(config('data.qua_tet', []))->firstWhere('code', $code);
+        abort_unless(is_array($item), 404);
+
+        $cart = session('qua_tet_cart', []);
+        $cart[$code] = min(999, max(1, (int) ($cart[$code] ?? 0) + 1));
+        session(['qua_tet_cart' => $cart]);
     }
 
     public function addProductToCart(string $slug)
@@ -159,6 +203,10 @@ class HomeController extends Controller
 
             if (str_starts_with((string) $input['form_type'], 'product_')) {
                 session()->forget('product_cart');
+            }
+
+            if ($input['form_type'] === 'qua_tet_cart' || str_starts_with((string) $input['form_type'], 'qua_tet_')) {
+                session()->forget('qua_tet_cart');
             }
 
             return response()->json([
@@ -283,6 +331,16 @@ class HomeController extends Controller
 
         if ($comboKey !== null) {
             return $this->defaultComboOrderLine($comboKey, $qty);
+        }
+
+        if ($formType === 'qua_tet_cart') {
+            $orderQty = max(1, (int) $request->input('count_combo', $qty));
+            $sessionCart = session('qua_tet_cart', []);
+            if (is_array($sessionCart) && $sessionCart !== []) {
+                $orderQty = max($orderQty, (int) array_sum($sessionCart));
+            }
+
+            return "Đơn hàng quà Tết ({$orderQty} hộp, giảm " . QuaTetCartDiscount::percentForQuantity($orderQty) . '%)';
         }
 
         if (str_starts_with($formType, 'qua_tet_')) {

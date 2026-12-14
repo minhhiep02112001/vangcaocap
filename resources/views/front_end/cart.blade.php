@@ -4,14 +4,26 @@
     $allCombos = config('data.combo');
     $quaTetByCode = collect(config('data.qua_tet', []))->keyBy('code')->all();
     $quaTetDiscountTiers = QuaTetCartDiscount::tiers();
-    $initialQuaTetQty = 1;
-    $quaTetDiscountPercent = QuaTetCartDiscount::percentForQuantity($initialQuaTetQty);
+    $quaTetDiscountDisplayLines = config('data.qua_tet_cart_discount_display', []);
     $comboCode = request()->query('combo_code');
-    $quaTetCode = request()->query('qua_tet_code');
     $productSlug = request()->query('product_slug');
-    $cartType = request()->query('cart_type', $comboCode || $quaTetCode ? 'combo' : ($productSlug ? 'product' : null));
+    $cartType = request()->query('cart_type');
+    $quaTetSession = session('qua_tet_cart', []);
+    if (! is_array($quaTetSession)) {
+        $quaTetSession = [];
+    }
+    if ($cartType === null && $comboCode) {
+        $cartType = 'combo';
+    } elseif ($cartType === null && $productSlug) {
+        $cartType = 'product';
+    } elseif ($cartType === null && count($quaTetSession) > 0) {
+        $cartType = 'qua_tet';
+    }
     $cartCombos = $allCombos;
     $isProductCart = false;
+    $isQuaTetCart = false;
+    $totalQuaTetQty = 0;
+    $quaTetDiscountPercent = 0;
 
     if ($comboCode) {
         $filtered = collect($allCombos)->filter(fn($combo) => ($combo['code'] ?? '') === $comboCode);
@@ -20,8 +32,23 @@
         }
     }
 
-    if ($quaTetCode && isset($quaTetByCode[$quaTetCode])) {
-        $cartCombos = [$quaTetCode => QuaTetCartDiscount::applyToLine($quaTetByCode[$quaTetCode], $initialQuaTetQty)];
+    if ($cartType === 'qua_tet' && count($quaTetSession) > 0) {
+        $isQuaTetCart = true;
+        $totalQuaTetQty = (int) collect($quaTetSession)->sum(fn($qty) => max(1, min(999, (int) $qty)));
+        $quaTetDiscountPercent = QuaTetCartDiscount::percentForQuantity($totalQuaTetQty);
+        $cartCombos = [];
+        foreach ($quaTetSession as $code => $lineQty) {
+            if (! isset($quaTetByCode[$code])) {
+                continue;
+            }
+            $lineQty = max(1, min(999, (int) $lineQty));
+            $line = QuaTetCartDiscount::applyToLine($quaTetByCode[$code], $totalQuaTetQty);
+            $line['quantity'] = $lineQty;
+            $cartCombos[$code] = $line;
+        }
+    } elseif ($cartType === 'qua_tet') {
+        $isQuaTetCart = true;
+        $cartCombos = [];
     }
 
     if ($comboCode === 'combo_2' && isset($cartCombos['combo_2'], $allCombos['combo_1'])) {
@@ -38,8 +65,8 @@
     // product cart when this request is not explicitly opening a combo cart.
     if (
         $cartType !== 'combo' &&
+        $cartType !== 'qua_tet' &&
         empty($comboCode) &&
-        empty($quaTetCode) &&
         is_array($productCart) &&
         count($productCart) > 0
     ) {
@@ -77,17 +104,17 @@
     };
 
     $defaultFormType = 'combo_cart';
-    if (!empty($quaTetCode) && isset($quaTetByCode[$quaTetCode])) {
-        $defaultFormType = $quaTetCode;
+    if ($isQuaTetCart && count($cartCombos) > 0) {
+        $defaultFormType = count($cartCombos) === 1 ? (string) array_key_first($cartCombos) : 'qua_tet_cart';
     } elseif (!empty($comboCode) && isset($allCombos[$comboCode])) {
         $defaultFormType = $comboCode;
-    } elseif (count($cartCombos) === 1) {
+    } elseif (count($cartCombos) === 1 && !$isQuaTetCart) {
         $defaultFormType = array_key_first($cartCombos);
     }
     $comboPicker = [];
     if ($cartType === 'product' && !$isProductCart) {
         $cartCombos = [];
-    } elseif (empty($comboCode) && empty($quaTetCode) && !$isProductCart) {
+    } elseif (empty($comboCode) && $cartType !== 'qua_tet' && !$isProductCart) {
         $cartCombos = [];
         $comboPicker = $allCombos;
     }
@@ -165,10 +192,10 @@
                 Sản phẩm bạn chọn trong giỏ hàng.
                 <a id="buy-more-products" href="{{ route('ruou-vang') }}"
                     class="ml-2 font-semibold text-primary hover:underline">Mua thêm sản phẩm</a>
-            @elseif ($quaTetCode && count($cartCombos) === 1)
-                Hộp quà Tết bạn chọn.
+            @elseif ($isQuaTetCart)
+                Giỏ quà Tết của bạn ({{ count($cartCombos) }} mẫu, {{ $totalQuaTetQty }} hộp).
                 <span id="qua-tet-active-discount" class="block text-sm font-semibold text-[#0E5E22] mt-1">Đang áp dụng:
-                    giảm {{ $quaTetDiscountPercent }}% cho {{ $initialQuaTetQty }} hộp</span>
+                    giảm {{ $quaTetDiscountPercent }}% cho {{ $totalQuaTetQty }} hộp</span>
             @elseif ($comboCode && count($cartCombos) === 1)
                 Combo bạn chọn từ trang chủ.
             @else
@@ -210,6 +237,7 @@
                                 @endif
                                 <li class="p-4 sm:p-6 cart-row {{ $isIncluded ? 'cart-row-included bg-gray-50/60' : '' }} {{ $isQuaTet ? 'cart-row-qua-tet' : '' }}"
                                     data-combo-key="{{ $rowComboKey }}" data-price="{{ $linePrice }}"
+                                    @if ($isQuaTet) data-qua-tet-code="{{ $key }}" @endif
                                     @if ($isQuaTet) data-qua-tet-list-price="{{ $originalPrice }}" data-list-price="{{ $originalPrice }}" @elseif ($showListPrice && $originalPrice > $linePrice) data-list-price="{{ $originalPrice }}" @endif
                                     @if ($isIncluded) data-list-price="{{ $listPrice }}" @endif
                                     @if (!$isIncluded && ($combo['code'] ?? $key) === 'combo_2') data-primary-combo="combo_2" @endif
@@ -329,6 +357,13 @@
                                                         title="Xóa sản phẩm">
                                                         <i class="ri-delete-bin-line text-lg" aria-hidden="true"></i>
                                                     </button>
+                                                @elseif ($isQuaTet)
+                                                    <button type="button"
+                                                        class="remove-qua-tet ml-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
+                                                        aria-label="Xóa {{ $combo['name'] }} khỏi giỏ hàng"
+                                                        title="Xóa hộp quà">
+                                                        <i class="ri-delete-bin-line text-lg" aria-hidden="true"></i>
+                                                    </button>
                                                 @else
                                                     <a href="{{ route('gio-hang', ['cart_type' => 'combo']) }}"
                                                         class="ml-2 inline-flex h-10 w-10 items-center justify-center rounded-lg text-red-600 hover:bg-red-50"
@@ -338,7 +373,7 @@
                                                 @endif
                                             </div>
                                             <p class="sm:col-span-2 text-right font-bold text-primary line-total">
-                                                {{ $formatPrice($linePrice) }}
+                                                {{ $formatPrice($linePrice * max(1, (int) ($combo['quantity'] ?? 1))) }}
                                             </p>
                                         @endif
                                     </div>
@@ -426,9 +461,30 @@
                             @endif
                         </ul>
                     </div>
+                    @if ($isQuaTetCart)
+                        <div class="mt-6 rounded-2xl border border-gray-100 bg-white p-5 sm:p-6 shadow-md">
+                            <h2 class="font-playfair text-lg sm:text-xl font-bold text-gray-900 mb-3">
+                                Chính sách ưu đãi khi mua quà Tết
+                            </h2>
+                            <p class="text-sm text-gray-600 mb-4">
+                                Mức giảm áp dụng cho <strong>toàn bộ số hộp</strong> trong một lần đặt hàng trên trang
+                                này.
+                            </p>
+                            <ul class="space-y-1.5 text-sm sm:text-base font-semibold uppercase tracking-wide text-[#0E5E22] leading-snug">
+                                @foreach ($quaTetDiscountDisplayLines as $discountLine)
+                                    <li>{{ $discountLine }}</li>
+                                @endforeach
+                            </ul>
+                            <a href="{{ url('/qua-tet') }}#product"
+                                class="mt-6 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border-2 border-[#1877b6] bg-[#1877b6] px-6 py-3 text-sm sm:text-base font-bold uppercase tracking-wide text-white transition hover:bg-[#1569a0] hover:border-[#1569a0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1877b6]">
+                                <i class="ri-arrow-left-line text-lg" aria-hidden="true"></i>
+                                Tiếp tục xem thêm sản phẩm
+                            </a>
+                        </div>
+                    @endif
                 </div>
 
-                @if (!empty($comboCode) || !empty($quaTetCode) || $isProductCart)
+                @if (!empty($comboCode) || $isQuaTetCart || $isProductCart)
                     <aside class="lg:col-span-1">
                         <div class="bg-white rounded-2xl shadow-md p-6 sticky top-28">
                             <h2 class="font-playfair text-xl font-bold text-gray-900 mb-4">Tóm tắt đơn hàng</h2>
@@ -436,7 +492,7 @@
                                 <span>Tạm tính</span>
                                 <span id="subtotal">{{ $formatPrice($cartSubtotal) }}</span>
                             </div>
-                            @if ($quaTetCode)
+                            @if ($isQuaTetCart)
                                 <div class="flex justify-between text-sm text-[#0E5E22] font-medium mb-2">
                                     <span>Ưu đãi quà Tết</span>
                                     <span id="qua-tet-discount-percent">Giảm {{ $quaTetDiscountPercent }}%</span>
@@ -464,10 +520,16 @@
         @else
             <div class="rounded-2xl border border-gray-100 bg-white p-8 text-center shadow-sm">
                 <i class="ri-shopping-bag-3-line text-4xl text-gray-300" aria-hidden="true"></i>
-                <p class="mt-3 text-gray-600">Giỏ sản phẩm hiện đang trống.</p>
-                <a href="{{ route('ruou-vang') }}"
+                <p class="mt-3 text-gray-600">
+                    @if ($isQuaTetCart)
+                        Giỏ quà Tết đang trống.
+                    @else
+                        Giỏ sản phẩm hiện đang trống.
+                    @endif
+                </p>
+                <a href="{{ $isQuaTetCart ? url('/qua-tet') . '#product' : route('ruou-vang') }}"
                     class="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary/90">
-                    Tiếp tục mua sản phẩm
+                    {{ $isQuaTetCart ? 'Chọn hộp quà Tết' : 'Tiếp tục mua sản phẩm' }}
                 </a>
             </div>
         @endif
@@ -539,7 +601,7 @@
             }
 
             const quaTetDiscountTiers = @json($quaTetDiscountTiers);
-            const isQuaTetCart = @json((bool) $quaTetCode);
+            const isQuaTetCart = @json($isQuaTetCart);
 
             function rowMaxQty(row) {
                 return row?.classList?.contains('cart-row-qua-tet') ? 999 : 99;
@@ -580,28 +642,40 @@
                 }
             }
 
+            function getQuaTetTotalQty() {
+                if (!isQuaTetCart) {
+                    return 0;
+                }
+                let total = 0;
+                document.querySelectorAll('.cart-row-qua-tet .qty-input').forEach((input) => {
+                    const row = input.closest('.cart-row-qua-tet');
+                    total += clampQty(input.value, rowMaxQty(row));
+                });
+
+                return total;
+            }
+
             function syncQuaTetPricing() {
                 if (!isQuaTetCart) {
                     return;
                 }
-                let activePercent = 0;
-                let activeQty = 1;
+                const orderQty = Math.max(1, getQuaTetTotalQty());
+                const orderPercent = quaTetPercentForQty(orderQty);
+                const sampleCount = document.querySelectorAll('.cart-row-qua-tet').length;
+
                 document.querySelectorAll('.cart-row-qua-tet').forEach((row) => {
                     const listUnit = parseInt(row.dataset.quaTetListPrice, 10) || 0;
                     const input = row.querySelector('.qty-input');
-                    const qty = input ? clampQty(input.value, rowMaxQty(row)) : 1;
+                    const lineQty = input ? clampQty(input.value, rowMaxQty(row)) : 1;
                     if (input) {
-                        input.value = qty;
+                        input.value = lineQty;
                     }
-                    const percent = quaTetPercentForQty(qty);
-                    const saleUnit = quaTetSaleUnit(listUnit, qty);
+                    const saleUnit = quaTetSaleUnit(listUnit, orderQty);
                     row.dataset.price = String(saleUnit);
                     row.dataset.listPrice = String(listUnit);
-                    activePercent = percent;
-                    activeQty = qty;
                     const badge = row.querySelector('.qua-tet-discount-badge');
                     if (badge) {
-                        badge.textContent = '-' + percent + '%';
+                        badge.textContent = '-' + orderPercent + '%';
                     }
                     formatUnitPrices(row, listUnit, saleUnit);
                     const mobileStrike = row.querySelector('.mobile-list-unit');
@@ -609,18 +683,22 @@
                     if (mobileStrike && mobileSale && listUnit > saleUnit) {
                         mobileStrike.textContent = formatPrice(listUnit);
                         mobileStrike.classList.remove('hidden');
-                        mobileSale.textContent = formatPrice(saleUnit) + ' × ' + qty;
+                        mobileSale.textContent = formatPrice(saleUnit) + ' × ' + lineQty;
                     } else if (mobileSale) {
-                        mobileSale.textContent = formatPrice(saleUnit) + ' × ' + qty;
+                        mobileSale.textContent = formatPrice(saleUnit) + ' × ' + lineQty;
                     }
+                });
+                document.querySelectorAll('.qua-tet-discount-badge').forEach((badge) => {
+                    badge.textContent = '-' + orderPercent + '%';
                 });
                 const activeEl = document.getElementById('qua-tet-active-discount');
                 if (activeEl) {
-                    activeEl.textContent = 'Đang áp dụng: giảm ' + activePercent + '% cho ' + activeQty + ' hộp';
+                    activeEl.textContent = 'Đang áp dụng: giảm ' + orderPercent + '% cho ' + orderQty +
+                        ' hộp' + (sampleCount > 1 ? ' (' + sampleCount + ' mẫu)' : '');
                 }
                 const summaryEl = document.getElementById('qua-tet-discount-percent');
                 if (summaryEl) {
-                    summaryEl.textContent = 'Giảm ' + activePercent + '%';
+                    summaryEl.textContent = 'Giảm ' + orderPercent + '%';
                 }
             }
 
@@ -755,6 +833,37 @@
                 }).catch(() => {});
             }
 
+            function persistQuaTetCart() {
+                if (!isQuaTetCart) {
+                    return Promise.resolve();
+                }
+                const items = {};
+                document.querySelectorAll('.cart-row-qua-tet').forEach((row) => {
+                    const code = row.dataset.quaTetCode;
+                    const input = row.querySelector('.qty-input');
+                    if (!code || !input) {
+                        return;
+                    }
+                    items[code] = clampQty(input.value, rowMaxQty(row));
+                });
+
+                return fetch('{{ route('qua-tet.cart.update') }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        items
+                    })
+                }).catch(() => {});
+            }
+
+            function persistCarts() {
+                return Promise.all([persistProductCart(), persistQuaTetCart()]);
+            }
+
             function cartItemUnitLabel(key) {
                 if (key?.startsWith('product_')) {
                     return 'sản phẩm';
@@ -770,11 +879,11 @@
                     lines,
                     subtotal
                 } = getCartState();
+                const orderQuaTetPercent = isQuaTetCart ? quaTetPercentForQty(Math.max(1, getQuaTetTotalQty())) : 0;
                 const parts = lines.map((l) => {
                     const itemLabel = cartItemUnitLabel(l.key);
-                    const pct = l.key?.startsWith('qua_tet_') ? quaTetPercentForQty(l.qty) : 0;
-                    if (l.listValue && l.key?.startsWith('qua_tet_') && pct > 0) {
-                        return l.name + ': ' + l.qty + ' hộp (giảm ' + pct + '%: ' +
+                    if (l.listValue && l.key?.startsWith('qua_tet_') && orderQuaTetPercent > 0) {
+                        return l.name + ': ' + l.qty + ' hộp (giảm ' + orderQuaTetPercent + '%: ' +
                             formatPrice(l.listValue) + ' → ' + formatPrice(l.lineTotal) + ')';
                     }
                     if (l.listValue) {
@@ -835,14 +944,22 @@
                     return;
                 }
                 const rows = document.querySelectorAll('.cart-row');
-                if (rows.length === 1) {
-                    formTypeEl.value = rows[0].dataset.comboKey;
-                } else if (rows.length > 0 && Array.from(rows).every((row) => row.dataset.comboKey?.startsWith(
+                const billableRows = Array.from(rows).filter((row) => row.dataset.included !== '1');
+                if (billableRows.length === 1) {
+                    formTypeEl.value = billableRows[0].dataset.comboKey;
+                    return;
+                }
+                if (billableRows.length > 0 && billableRows.every((row) => row.classList.contains(
+                        'cart-row-qua-tet'))) {
+                    formTypeEl.value = 'qua_tet_cart';
+                    return;
+                }
+                if (billableRows.length > 0 && billableRows.every((row) => row.dataset.comboKey?.startsWith(
                         'product_'))) {
                     formTypeEl.value = 'product_cart';
-                } else {
-                    formTypeEl.value = 'combo_cart';
+                    return;
                 }
+                formTypeEl.value = 'combo_cart';
             }
 
             document.querySelectorAll('.cart-row').forEach((row) => {
@@ -856,6 +973,17 @@
                     }
                 });
 
+                row.querySelector('.remove-qua-tet')?.addEventListener('click', async () => {
+                    row.remove();
+                    syncLineTotals();
+                    updateFormType();
+                    syncBookingNoteFields();
+                    await persistQuaTetCart();
+                    if (!document.querySelector('.cart-row-qua-tet')) {
+                        window.location.href = '{{ route('gio-hang', ['cart_type' => 'qua_tet']) }}';
+                    }
+                });
+
                 const input = row.querySelector('.qty-input');
                 if (!input) {
                     return;
@@ -863,20 +991,23 @@
                 row.querySelector('.qty-minus').addEventListener('click', () => {
                     input.value = clampQty(parseInt(input.value, 10) - 1, rowMaxQty(row));
                     syncLineTotals();
-                    persistProductCart();
+                    persistCarts();
+                    syncBookingNoteFields();
                 });
                 row.querySelector('.qty-plus').addEventListener('click', () => {
                     input.value = clampQty(parseInt(input.value, 10) + 1, rowMaxQty(row));
                     syncLineTotals();
-                    persistProductCart();
+                    persistCarts();
+                    syncBookingNoteFields();
                 });
                 input.addEventListener('change', () => {
                     syncLineTotals();
-                    persistProductCart();
+                    persistCarts();
+                    syncBookingNoteFields();
                 });
                 input.addEventListener('input', () => {
                     syncLineTotals();
-                    persistProductCart();
+                    persistCarts();
                 });
             });
 
@@ -930,6 +1061,7 @@
                 e.preventDefault();
                 syncLineTotals();
                 updateFormType();
+                await persistQuaTetCart();
                 document.getElementById('count_combo_hidden').value = getCartState().totalQty;
                 syncBookingNoteFields();
 

@@ -44,6 +44,10 @@ class SendEmailBooking extends Mailable
             }
         }
 
+        if ($formType === 'qua_tet_cart') {
+            return 'Giỏ hàng quà Tết';
+        }
+
         if (str_starts_with($formType, 'qua_tet_')) {
             $item = $this->quaTetFromConfig($formType);
             if ($item !== null) {
@@ -81,9 +85,10 @@ class SendEmailBooking extends Mailable
         $subjectTag = match ($rawFormType) {
             'combo_1', 'form_1' => '[COMBO 1] ',
             'combo_2', 'form_2' => '[COMBO 2] ',
+            'qua_tet_cart' => '[QUÀ TẾT] ',
             default => preg_match('/^qua_tet_(\d+)$/i', $rawFormType, $m)
                 ? '[QUÀ TẾT ' . $m[1] . '] '
-                : '',
+                : (str_starts_with($rawFormType, 'qua_tet_') ? '[QUÀ TẾT] ' : ''),
         };
 
         return new Envelope(

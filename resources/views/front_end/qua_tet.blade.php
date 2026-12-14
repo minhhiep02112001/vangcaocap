@@ -280,20 +280,25 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="flex items-center justify-between h-[80px]">
                 <div class="flex items-center">
-
-                    <img src="./assets/uploads/logo.png" alt="The Best Wine Logo" class="h-[80px] w-auto p-1">
-
+                    <a href="/">
+                        <img src="./assets/uploads/logo.png" alt="The Best Wine Logo" class="h-[80px] w-auto p-1">
+                    </a> 
                 </div>
                 <nav class="hidden md:flex items-center space-x-8">
                     <a href="#product"
-                        class="text-primary font-playfair text-xl hover:text-primary/80 transition-colors font-medium uppercase">Hộp
+                        class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Hộp
                         quà tết</a>
                     <a href="#order"
-                        class="text-primary font-playfair text-xl hover:text-primary/80 transition-colors font-medium uppercase">Đặt
+                        class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Đặt
                         hàng</a>
                     <a href="#contact"
-                        class="text-primary font-playfair text-xl hover:text-primary/80 transition-colors font-medium uppercase">Liên
+                        class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Liên
                         hệ</a>
+                    <a href="{{ route('gio-hang', ['cart_type' => 'qua_tet']) }}"
+                        class="inline-flex items-center gap-1 text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">
+                        <i class="ri-shopping-cart-2-line text-2xl" aria-hidden="true"></i>
+                        Giỏ hàng
+                    </a>
                 </nav>
                 <button class="md:hidden w-8 h-8 flex items-center justify-center text-primary">
                     <i class="ri-menu-line ri-lg"></i>
@@ -301,14 +306,19 @@
             </div>
             <nav class="nav-mobile hidden flex-col space-y-4 bg-white py-4 absolute top-full left-0 w-full md:hidden">
                 <a href="#product"
-                    class="text-primary font-playfair hover:text-primary/80 transition-colors font-medium text-center uppercase">Hộp
+                    class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Hộp
                     quà tết</a>
                 <a href="#order"
-                    class="text-primary font-playfair hover:text-primary/80 transition-colors font-medium text-center uppercase">Đặt
+                    class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Đặt
                     hàng</a>
                 <a href="#contact"
-                    class="text-primary font-playfair hover:text-primary/80 transition-colors font-medium text-center uppercase">Liên
+                    class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Liên
                     hệ</a>
+                <a href="{{ route('gio-hang', ['cart_type' => 'qua_tet']) }}"
+                    class="inline-flex items-center justify-center gap-1 text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">
+                    <i class="ri-shopping-cart-2-line text-xl" aria-hidden="true"></i>
+                    Giỏ hàng
+                </a>
             </nav>
         </div>
     </header>
@@ -354,9 +364,11 @@
                                         <h3 class="font-playfair text-2xl font-bold  text-center text-[#0001ff]">
                                             {{ $product['name'] }}
                                         </h3>
-                                        <p class="text-xl font-semibold text-[#0f0e0e] text-center my-2">{!! $product['description'] !!} </p>
-                                        <p class="text-xl font-semibold text-primary text-center mb-3">Tổng: {{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
-                                        <a href="{{ route('gio-hang', ['qua_tet_code' => $product['code']]) }}"
+                                        <p class="text-xl font-semibold text-[#0f0e0e] text-center my-2">
+                                            {!! $product['description'] !!} </p>
+                                        <p class="text-xl font-semibold text-primary text-center mb-3">Tổng:
+                                            {{ number_format($product['price'], 0, ',', '.') }} VNĐ</p>
+                                        <a href="{{ route('qua-tet.cart.add', ['code' => $product['code']]) }}"
                                             class="home-btn-register home-btn-register--pill home-btn-register--with-icon text-sm sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                                             <span class="home-btn-register__text">Mua Ngay</span>
                                         </a>
@@ -369,7 +381,7 @@
             </div>
         </div>
     </section>
-{{--
+    {{--
     <section class="py-10 relative overflow-hidden"
         style="background-image: url('./assets/uploads/201b5a32936c69ad19ba28013da9b877.jpg')">
         <div class="absolute inset-0 wine-gradient opacity-90"></div>

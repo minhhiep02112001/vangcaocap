@@ -408,7 +408,7 @@
                     <a href="/ruou-vang"
                         class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Rượu
                         vang</a>
-                    <a href="#features"
+                    <a href="/qua-tet"
                         class="text-primary text-xl hover:text-primary/80 transition-colors font-medium uppercase">Hộp
                         Quà Tết</a>
                     <a href="#contact"
@@ -431,7 +431,7 @@
                 <a href="/ruou-vang"
                     class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Rượu
                     vang</a>
-                <a href="#features"
+                <a href="/qua-tet"
                     class="text-primary hover:text-primary/80 transition-colors font-medium text-center uppercase">Hộp
                     Quà Tết</a>
                 <a href="#contact"

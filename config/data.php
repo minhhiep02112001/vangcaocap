@@ -343,6 +343,15 @@ return [
         ['min' => 2, 'percent' => 15],
         ['min' => 1, 'percent' => 10],
     ],
+    /** Hiển thị trên giỏ quà Tết (logic giảm theo qua_tet_cart_discount_tiers) */
+    'qua_tet_cart_discount_display' => [
+        'Số lượng 1 hộp: Giảm 10%',
+        'Số lượng 2 hộp: Giảm 15%',
+        'Số lượng 10 hộp: Giảm 20%',
+        'Số lượng 20 hộp: Giảm 25%',
+        'Số lượng 50 hộp: Giảm 30%',
+        'Số lượng > 100 hộp: Giảm 35%',
+    ],
 
     'qua_tet' => [
         [
@@ -363,14 +372,14 @@ return [
             'code' => 'qua_tet_3',
             'name' => 'Hôp quà tết số 3',
             'price' => 980000,
-            'description' => 'Hộp chưa rượu: 430.000VNĐ <br> Rượu vang Petit Gautier: 580.000VNĐ',
+            'description' => 'Hộp chưa rượu: 430.000VNĐ <br> Rượu vang Petit Gautier: 550.000VNĐ',
             'image' => '/assets/uploads/qua-tet/hop-qua-so-3.jpg',
         ],
         [
             'code' => 'qua_tet_4',
             'name' => 'Hôp quà tết số 4',
             'price' => 1140000,
-            'description' => 'Hộp chưa rượu: 350.000VNĐ <br> Rượu vang La Dolce Vita: 790.000VNĐ',
+            'description' => 'Hộp chưa rượu: 350.000VNĐ <br> Rượu Vang Symphone de Guillemin: 790.000VNĐ',
             'image' => '/assets/uploads/qua-tet/hop-qua-so-4.jpg',
         ],
         [
@@ -411,8 +420,8 @@ return [
         ],
         [
             'code' => 'qua_tet_10',
-            'name' => 'Hộp Quà Rượu Vang Petit Gautier',
-            'price' => 500000,
+            'name' => 'Hộp Quà Rượu Vang Petit Gauitier',
+            'price' => 550000,
             'description' => '',
             'image' => '/assets/uploads/qua-tet/hop-qua-so-10.jpg',
         ],
