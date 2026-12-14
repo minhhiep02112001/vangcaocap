@@ -1,7 +1,5 @@
 @php
     use App\Support\QuaTetCartDiscount;
-    use App\Support\QuaTetCartSession;
-
     $allCombos = config('data.combo');
     $quaTetByCode = collect(config('data.qua_tet', []))->keyBy('code')->all();
     $quaTetDiscountTiers = QuaTetCartDiscount::tiers();
@@ -9,9 +7,9 @@
     $comboCode = request()->query('combo_code');
     $productSlug = request()->query('product_slug');
     $cartType = request()->query('cart_type');
-    $quaTetSession = QuaTetCartSession::items();
+    $quaTetSession = QuaTetCartDiscount::cartItems();
     if ($cartType === 'qua_tet' && $quaTetSession !== []) {
-        QuaTetCartSession::touch();
+        QuaTetCartDiscount::touchCart();
     }
     if ($cartType === null && $comboCode) {
         $cartType = 'combo';

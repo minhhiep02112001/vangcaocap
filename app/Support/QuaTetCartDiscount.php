@@ -4,6 +4,73 @@ namespace App\Support;
 
 class QuaTetCartDiscount
 {
+    public const CART_TTL_SECONDS = 3600;
+
+    public static function cartExpired(): bool
+    {
+        $expiresAt = session('qua_tet_cart_expires_at');
+
+        if (! is_numeric($expiresAt)) {
+            return false;
+        }
+
+        return time() > (int) $expiresAt;
+    }
+
+    public static function forgetCart(): void
+    {
+        session()->forget(['qua_tet_cart', 'qua_tet_cart_expires_at']);
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    public static function cartItems(): array
+    {
+        if (self::cartExpired()) {
+            self::forgetCart();
+
+            return [];
+        }
+
+        $cart = session('qua_tet_cart', []);
+
+        return is_array($cart) ? $cart : [];
+    }
+
+    /**
+     * @param  array<string, int>  $items
+     */
+    public static function putCart(array $items): void
+    {
+        if ($items === []) {
+            self::forgetCart();
+
+            return;
+        }
+
+        session([
+            'qua_tet_cart' => $items,
+            'qua_tet_cart_expires_at' => time() + self::CART_TTL_SECONDS,
+        ]);
+    }
+
+    public static function touchCart(): void
+    {
+        if (self::cartItems() === []) {
+            return;
+        }
+
+        session(['qua_tet_cart_expires_at' => time() + self::CART_TTL_SECONDS]);
+    }
+
+    public static function addCartCode(string $code): void
+    {
+        $cart = self::cartItems();
+        $cart[$code] = min(999, max(1, (int) ($cart[$code] ?? 0) + 1));
+        self::putCart($cart);
+    }
+
     /**
      * @return array<int, array{min: int, percent: int}>
      */

@@ -2,68 +2,38 @@
 
 namespace App\Support;
 
+/** Giữ tương thích — logic nằm trong {@see QuaTetCartDiscount}. */
 class QuaTetCartSession
 {
-    public const TTL_SECONDS = 3600;
+    public const TTL_SECONDS = QuaTetCartDiscount::CART_TTL_SECONDS;
 
     public static function expired(): bool
     {
-        $expiresAt = session('qua_tet_cart_expires_at');
-
-        return ! is_numeric($expiresAt) || time() > (int) $expiresAt;
+        return QuaTetCartDiscount::cartExpired();
     }
 
     public static function forget(): void
     {
-        session()->forget(['qua_tet_cart', 'qua_tet_cart_expires_at']);
+        QuaTetCartDiscount::forgetCart();
     }
 
-    /**
-     * @return array<string, int>
-     */
     public static function items(): array
     {
-        if (self::expired()) {
-            self::forget();
-
-            return [];
-        }
-
-        $cart = session('qua_tet_cart', []);
-
-        return is_array($cart) ? $cart : [];
+        return QuaTetCartDiscount::cartItems();
     }
 
-    /**
-     * @param  array<string, int>  $items
-     */
     public static function put(array $items): void
     {
-        if ($items === []) {
-            self::forget();
-
-            return;
-        }
-
-        session([
-            'qua_tet_cart' => $items,
-            'qua_tet_cart_expires_at' => time() + self::TTL_SECONDS,
-        ]);
+        QuaTetCartDiscount::putCart($items);
     }
 
     public static function touch(): void
     {
-        if (self::items() === []) {
-            return;
-        }
-
-        session(['qua_tet_cart_expires_at' => time() + self::TTL_SECONDS]);
+        QuaTetCartDiscount::touchCart();
     }
 
     public static function addCode(string $code): void
     {
-        $cart = self::items();
-        $cart[$code] = min(999, max(1, (int) ($cart[$code] ?? 0) + 1));
-        self::put($cart);
+        QuaTetCartDiscount::addCartCode($code);
     }
 }
