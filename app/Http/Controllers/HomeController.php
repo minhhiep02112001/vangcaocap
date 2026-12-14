@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Support\QuaTetCartDiscount;
+use App\Support\QuaTetCartSession;
 
 use App\Mail\SendEmailBooking;
 use App\Models\Redirect;
@@ -77,7 +78,7 @@ class HomeController extends Controller
             }
         }
 
-        session(['qua_tet_cart' => $cart]);
+        QuaTetCartSession::put($cart);
 
         return response()->json(['success' => true]);
     }
@@ -87,9 +88,7 @@ class HomeController extends Controller
         $item = collect(config('data.qua_tet', []))->firstWhere('code', $code);
         abort_unless(is_array($item), 404);
 
-        $cart = session('qua_tet_cart', []);
-        $cart[$code] = min(999, max(1, (int) ($cart[$code] ?? 0) + 1));
-        session(['qua_tet_cart' => $cart]);
+        QuaTetCartSession::addCode($code);
     }
 
     public function addProductToCart(string $slug)
@@ -206,7 +205,7 @@ class HomeController extends Controller
             }
 
             if ($input['form_type'] === 'qua_tet_cart' || str_starts_with((string) $input['form_type'], 'qua_tet_')) {
-                session()->forget('qua_tet_cart');
+                QuaTetCartSession::forget();
             }
 
             return response()->json([
@@ -335,7 +334,7 @@ class HomeController extends Controller
 
         if ($formType === 'qua_tet_cart') {
             $orderQty = max(1, (int) $request->input('count_combo', $qty));
-            $sessionCart = session('qua_tet_cart', []);
+            $sessionCart = QuaTetCartSession::items();
             if (is_array($sessionCart) && $sessionCart !== []) {
                 $orderQty = max($orderQty, (int) array_sum($sessionCart));
             }

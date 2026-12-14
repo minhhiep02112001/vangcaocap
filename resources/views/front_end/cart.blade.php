@@ -1,5 +1,6 @@
 @php
     use App\Support\QuaTetCartDiscount;
+    use App\Support\QuaTetCartSession;
 
     $allCombos = config('data.combo');
     $quaTetByCode = collect(config('data.qua_tet', []))->keyBy('code')->all();
@@ -8,9 +9,9 @@
     $comboCode = request()->query('combo_code');
     $productSlug = request()->query('product_slug');
     $cartType = request()->query('cart_type');
-    $quaTetSession = session('qua_tet_cart', []);
-    if (! is_array($quaTetSession)) {
-        $quaTetSession = [];
+    $quaTetSession = QuaTetCartSession::items();
+    if ($cartType === 'qua_tet' && $quaTetSession !== []) {
+        QuaTetCartSession::touch();
     }
     if ($cartType === null && $comboCode) {
         $cartType = 'combo';
@@ -196,6 +197,7 @@
                 Giỏ quà Tết của bạn ({{ count($cartCombos) }} mẫu, {{ $totalQuaTetQty }} hộp).
                 <span id="qua-tet-active-discount" class="block text-sm font-semibold text-[#0E5E22] mt-1">Đang áp dụng:
                     giảm {{ $quaTetDiscountPercent }}% cho {{ $totalQuaTetQty }} hộp</span>
+                <span class="block text-xs text-gray-500 mt-1">Giỏ quà Tết được giữ tối đa 1 giờ (tính từ lần thêm/sửa gần nhất).</span>
             @elseif ($comboCode && count($cartCombos) === 1)
                 Combo bạn chọn từ trang chủ.
             @else
